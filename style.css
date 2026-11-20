@@ -103,6 +103,44 @@ textarea { font: inherit; }
   font-weight: 500;
 }
 
+.language-switcher {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.language-switcher em {
+  margin-right: 2px;
+  color: var(--color-ink-soft);
+  font-size: 0.8rem;
+}
+
+.language-switcher button {
+  min-height: 34px;
+  padding: 5px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-ink-soft);
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+.language-switcher button[aria-pressed="true"] {
+  border-color: var(--color-ink);
+  background: var(--color-ink);
+  color: var(--color-white);
+}
+
+.language-switcher button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.google-translate-widget { display: none; }
+
 .site-nav {
   display: flex;
   align-items: center;
@@ -979,7 +1017,14 @@ a.story-card:hover {
   .section-wrap,
   .nav-wrap { width: min(100% - 36px, var(--content-width)); }
 
-  .nav-wrap { min-height: 68px; }
+  .nav-wrap {
+    min-height: 68px;
+    gap: 8px;
+  }
+
+  .language-switcher { gap: 4px; }
+  .language-switcher button { padding-inline: 8px; }
+  .language-switcher em { font-size: 0.72rem; }
 
   .hero {
     grid-template-columns: 1fr;

@@ -51,6 +51,31 @@ if (slider) {
 
 updateImpactEstimate();
 
+const languageButtons = document.querySelectorAll("[data-translate-language]");
+
+function updateLanguageSelection() {
+  const translationCookie = document.cookie
+    .split("; ")
+    .find((cookie) => cookie.startsWith("googtrans="));
+  const selectedLanguage = translationCookie?.split("=")[1]?.split("/").pop() || "en";
+
+  languageButtons.forEach((button) => {
+    button.setAttribute("aria-pressed", String(button.dataset.translateLanguage === selectedLanguage));
+  });
+}
+
+languageButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    const language = button.dataset.translateLanguage;
+    if (language !== "en" && language !== "ne") return;
+
+    document.cookie = `googtrans=/en/${language};path=/;SameSite=Lax`;
+    window.location.reload();
+  });
+});
+
+updateLanguageSelection();
+
 const contactForm = document.querySelector("#contact-form");
 const formFeedback = document.querySelector("#form-feedback");
 
