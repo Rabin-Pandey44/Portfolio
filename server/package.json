@@ -5,7 +5,8 @@
   "scripts": {
     "setup": "wrangler d1 migrations apply trees --local",
     "dev": "wrangler dev",
-    "deploy": "node build-site.mjs && wrangler d1 migrations apply trees --remote && wrangler deploy --assets ./site"
+    "deploy": "wrangler d1 migrations apply trees --remote && wrangler deploy",
+    "deploy-with-site": "node build-site.mjs && wrangler d1 migrations apply trees --remote && wrangler deploy --assets ./site"
   },
   "devDependencies": {
     "wrangler": "^4.176.0"

@@ -57,10 +57,10 @@ def stop_api(api):
 
 
 def connect_real_site(url):
-    """Write this session's address into the tree page, so rabinpande.com.np can reach this computer."""
+    """Let rabinpande.com.np reach this computer, unless it already has a permanent tree server."""
     page = ROOT / "fundraise/index.html"
     old = page.read_text(encoding="utf-8")
-    new = re.sub(r'(<meta name="tree-api" content=")[^"]*"', rf'\g<1>{url}"', old)
+    new = re.sub(r'(<meta name="tree-api" content=")(?:https://[\w-]+\.trycloudflare\.com)?"', rf'\g<1>{url}"', old)
     if new != old:
         page.write_text(new, encoding="utf-8")
         print("Trees on rabinpande.com.np need this new address. To connect them, commit and push fundraise/index.html.", flush=True)

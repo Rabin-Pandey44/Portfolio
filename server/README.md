@@ -11,13 +11,14 @@ Stores the gift trees made at `/fundraise`: looks, messages and photos. It is a 
 
 ## Online
 
-`npm run deploy` puts the website and this server online together on Cloudflare, at one address.
+The website stays on GitHub Pages and only the tree server runs on Cloudflare, so your computer can be off.
 
 1. `npx wrangler login`
 2. `npx wrangler d1 create trees`, then put the id it prints in `wrangler.toml` as `database_id`
 3. `npm run deploy`
+4. Put the `workers.dev` address it prints in `<meta name="tree-api" content="...">` in `fundraise/index.html`, then push
 
-If the website stays on GitHub Pages instead, put the Cloudflare address in `<meta name="tree-api" content="...">` in `fundraise/index.html`.
+After changing `worker.js` or adding a migration, run `npm run deploy` again. `npm run deploy-with-site` also uploads the website to the same address.
 
 ## Tests
 
