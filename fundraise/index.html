@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0c4a47" />
+    <title>Make a gift tree | Rabin Pandey</title>
+    <meta name="description" content="Make your own 3D gift tree, share the link, and let friends fill it with messages and photos. A project by Rabin Pandey from Gorkha, Nepal." />
+    <link rel="canonical" href="https://rabinpande.com.np/fundraise/" />
+    <link rel="icon" href="../images/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://rabinpande.com.np/fundraise/" />
+    <meta property="og:title" content="Make a gift tree | Rabin Pandey" />
+    <meta property="og:description" content="Make your own 3D gift tree, share the link, and let friends fill it with messages and photos. A project by Rabin Pandey from Gorkha, Nepal." />
+    <meta property="og:image" content="https://rabinpande.com.np/images/og-fundraise.jpg" />
+    <meta name="referrer" content="same-origin" />
+    <!-- Address of the tree server (see server/README.md). Empty means the same site. -->
+    <meta name="tree-api" content="" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wdth,wght@75..125,400..800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="stylesheet" href="fundraise.css" />
+    <script>
+      try { document.documentElement.dataset.theme = localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); } catch { /* storage blocked: stay light */ }
+    </script>
+    <script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+    <script src="../i18n.js" defer></script>
+    <script src="../script.js" defer></script>
+    <script src="fundraise.js" type="module"></script>
+  </head>
+
+  <body id="top">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2.500 2.900 6 6.600.900-4.800 4.600 1.200 6.500-5.900-3.200-5.900 3.200 1.200-6.500L2.500 9.400l6.600-.900z"/></symbol>
+      <symbol id="i-flower" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="5.500" r="3.500"/><circle cx="18.200" cy="10" r="3.500"/><circle cx="15.800" cy="17.300" r="3.500"/><circle cx="8.200" cy="17.300" r="3.500"/><circle cx="5.800" cy="10" r="3.500"/></symbol>
+      <symbol id="i-kite" viewBox="0 0 24 24"><path d="M14 2 21 9l-9 7-5-5zM14 2l-2 14M7 11l14-2M12 16c-3 1-1 4-4 4s-2 2-4 2"/></symbol>
+      <symbol id="i-tree" viewBox="0 0 24 24"><path d="m12 2 5 6h-3l5 6h-4l4 5H5l4-5H5l5-6H7zM12 19v3"/></symbol>
+      <symbol id="i-dice" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 8h.010M16 8h.010M12 12h.010M8 16h.010M16 16h.010"/></symbol>
+      <symbol id="i-photo" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.500" cy="9.500" r="1.500"/><path d="m21 16-5-5L6 20"/></symbol>
+      <symbol id="i-save" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></symbol>
+      <symbol id="i-paw" viewBox="0 0 24 24"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/></symbol>
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M12 17.5s-3.5-2-3.5-4.3a1.8 1.8 0 0 1 3.5-.6 1.8 1.8 0 0 1 3.5.6c0 2.300-3.500 4.300-3.500 4.300z"/></symbol>
+      <symbol id="i-mega" viewBox="0 0 24 24"><path d="m3 11 18-5v12L3 14z"/><path d="M11.600 16.800a3 3 0 1 1-5.800-1.600"/></symbol>
+      <symbol id="i-nosmoke" viewBox="0 0 24 24"><path d="M12 12H3a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1h13M18 8c0-2.500-2-2.500-2-5M21 12a1 1 0 0 1 1 1v2a1 1 0 0 1-.500.866M22 8c0-2.500-2-2.500-2-5M7 12v4M2 2l20 20"/></symbol>
+      <symbol id="i-cig" viewBox="0 0 24 24"><path d="M2 13h15v4H2zM20 13v4M22 13v4M7 13v4M18 9c0-3-3-2-3-5M22 9c0-4-3-3-3-6"/></symbol>
+      <symbol id="i-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol>
+      <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></symbol>
+      <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8M12 8v13M12 8C8 8 6 6.500 7 4.500S11 4 12 8c1-4 4-5.500 5-3.500S16 8 12 8z"/></symbol>
+      <symbol id="i-blanket" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 15h18M15 4v16"/></symbol>
+      <symbol id="i-aid" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M12 10.500v6M9 13.500h6"/></symbol>
+      <symbol id="i-lantern" viewBox="0 0 24 24"><path d="M12 2v3M8 5h8M9 19h6M12 19v3"/><path d="M8 5c-4 4-4 10 1 14M16 5c4 4 4 10-1 14"/><path d="M12 14.500c-2-1.500-1-3 0-4.500 1 1.500 2 3 0 4.500z"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+      <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+      <symbol id="i-work" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2M2 13h20"/></symbol>
+      <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 20h9M16.500 3.500a2.120 2.120 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.800 4.600a5.500 5.500 0 0 0-7.800 0L12 5.700l-1-1.100a5.500 5.500 0 0 0-7.800 7.800l1 1L12 21.200l7.800-7.800 1-1a5.500 5.500 0 0 0 0-7.800z"/></symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24"><path d="M7.900 20A9 9 0 1 0 4 16.100L2 22z"/></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></symbol>
+      <symbol id="i-insta" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.500 6.500h.010"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+      <symbol id="i-cap" viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5zM6 12v5c3 3 9 3 12 0v-5M22 10v6"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+      <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
+      <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+      <symbol id="i-coins" viewBox="0 0 24 24"><circle cx="8" cy="8" r="6"/><path d="M18.090 10.370A6 6 0 1 1 10.340 18"/></symbol>
+      <symbol id="i-bowl" viewBox="0 0 24 24"><path d="M3 11h18l-2 9H5zM6 11c1-4 4-5 6-5s5 1 6 5"/></symbol>
+      <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/></symbol>
+      <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M16 4.200a4 4 0 0 1 0 7.600M19 21a7 7 0 0 0-3-5.700"/></symbol>
+      <symbol id="i-steps" viewBox="0 0 24 24"><path d="M3 20h5v-5h5v-5h5V5h3"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+      <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.600 13.500 6.800 4M15.400 6.500l-6.800 4"/></symbol>
+      <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="3" width="6" height="6" rx="1"/><rect x="3" y="15" width="6" height="6" rx="1"/><path d="M14 14h3v3M21 14v.010M14 21v-.010M18 21h3v-3"/></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20z"/></symbol>
+    </svg>
+
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <header class="site-header">
+      <div class="wrap nav-wrap">
+        <a class="brand" href="../">Rabin Pandey</a>
+        <div class="language-switcher" role="group" aria-label="Language">
+          <button type="button" data-language="ne" aria-pressed="false" aria-label="नेपाली" title="नेपाली"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M6 2.500 22.500 13H12.500L22.500 25H6z" fill="#dc143c" stroke="#003893" stroke-width="2" stroke-linejoin="round"/><path d="M7.700 8.800a3.200 3.200 0 0 0 6.400 0 3.600 3.600 0 0 1-6.400 0z" fill="#fff"/><path d="m11 16 .9 1.700 1.800-.6-.6 1.800 1.700.9-1.700.9.6 1.800-1.800-.6-.9 1.700-.9-1.700-1.800.6.6-1.800-1.700-.9 1.700-.9-.6-1.800 1.800.6z" fill="#fff"/></svg></button>
+          <button type="button" data-language="en" aria-pressed="true" aria-label="English" title="English"><svg viewBox="0 0 28 28" aria-hidden="true"><defs><clipPath id="uk"><rect x="1" y="5" width="26" height="18" rx="2.500"/></clipPath></defs><g clip-path="url(#uk)"><path d="M1 5h26v18H1z" fill="#012169"/><path d="m1 5 26 18M27 5 1 23" stroke="#fff" stroke-width="4"/><path d="m1 5 26 18M27 5 1 23" stroke="#c8102e" stroke-width="1.500"/><path d="M14 5v18M1 14h26" stroke="#fff" stroke-width="6"/><path d="M14 5v18M1 14h26" stroke="#c8102e" stroke-width="3.500"/></g></svg></button>
+        </div>
+        <button class="theme-switch" type="button" role="switch" aria-checked="false" aria-label="Dark mode" title="Dark mode"><span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg></span></button>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="stage" id="stage" aria-labelledby="stage-title" data-mode="loading" data-scene="winter">
+        <div class="view" id="view">
+          <img class="poster" src="../images/holiday-tree.webp" alt="" />
+          <canvas id="scene" tabindex="0" role="img" aria-label="A 3D tree with gifts on a round platform. Use the arrow keys to turn it."></canvas>
+          <p class="tag" id="tag" aria-hidden="true" hidden>Your gift</p>
+          <div class="stage-title">
+            <h1 id="stage-title" tabindex="-1">Let your friends fill your tree.</h1>
+            <p id="stage-text"></p>
+            <p id="stage-info" hidden></p>
+          </div>
+          <div class="tray">
+            <button class="button" type="button" data-for="home" data-make><svg class="icon" aria-hidden="true"><use href="#i-tree" /></svg><span>Make my tree</span></button>
+            <button class="button" type="button" data-for="owner" data-share><svg class="icon" aria-hidden="true"><use href="#i-share" /></svg><span>Share my tree</span></button>
+            <button class="button button-outline" type="button" data-for="owner" data-make><svg class="icon" aria-hidden="true"><use href="#i-pen" /></svg><span>Change the look</span></button>
+            <button class="button" type="button" data-for="guest" data-give><svg class="icon" aria-hidden="true"><use href="#i-gift" /></svg><span>Leave a gift</span></button>
+            <button class="button" type="button" data-for="sent missing" data-make><svg class="icon" aria-hidden="true"><use href="#i-tree" /></svg><span>Make my own tree</span></button>
+            <button class="button button-outline" type="button" data-for="guest" data-make><svg class="icon" aria-hidden="true"><use href="#i-tree" /></svg><span>Make my own tree</span></button>
+            <button class="button button-outline" type="button" data-for="sent" data-give><svg class="icon" aria-hidden="true"><use href="#i-gift" /></svg><span>Leave another gift</span></button>
+          </div>
+        </div>
+        <form class="panel" id="studio" hidden>
+          <h2 id="studio-title" tabindex="-1">Make your tree</h2>
+          <button class="button button-outline" id="surprise" type="button"><svg class="icon" aria-hidden="true"><use href="#i-dice" /></svg><span>Surprise me</span></button>
+<fieldset class="choices two"><legend>Place</legend><label><input type="radio" name="scene" value="winter" checked /><span class="swatch scene-winter"><span>Snowy day</span></span></label><label><input type="radio" name="scene" value="midnight" /><span class="swatch scene-midnight"><span>Midnight</span></span></label><label><input type="radio" name="scene" value="gorkha" /><span class="swatch scene-gorkha"><span>Gorkha hills</span></span></label><label><input type="radio" name="scene" value="candy" /><span class="swatch scene-candy"><span>Candy land</span></span></label></fieldset>
+<fieldset class="choices icons"><legend>Tree</legend><label><input type="radio" name="tree" value="pine" checked /><span><svg class="icon" aria-hidden="true"><use href="#i-tree" /></svg><span>Pine</span></span></label><label><input type="radio" name="tree" value="peepal" /><span><svg class="icon" aria-hidden="true"><use href="#i-flower" /></svg><span>Peepal</span></span></label></fieldset>
+<fieldset class="choices "><legend>Colour</legend><label><input type="radio" name="color" value="green" checked /><span class="swatch c-green"><span>Green</span></span></label><label><input type="radio" name="color" value="blue" /><span class="swatch c-blue"><span>Blue</span></span></label><label><input type="radio" name="color" value="rose" /><span class="swatch c-rose"><span>Rose</span></span></label><label><input type="radio" name="color" value="white" /><span class="swatch c-white"><span>White</span></span></label><label><input type="radio" name="color" value="gold" /><span class="swatch c-gold"><span>Gold</span></span></label></fieldset>
+<fieldset class="choices "><legend>Lights</legend><label><input type="radio" name="lights" value="warm" checked /><span><span>Warm</span></span></label><label><input type="radio" name="lights" value="party" /><span><span>Party</span></span></label><label><input type="radio" name="lights" value="blue" /><span><span>Cool</span></span></label><label><input type="radio" name="lights" value="off" /><span><span>Off</span></span></label></fieldset>
+<fieldset class="choices icons"><legend>On top</legend><label><input type="radio" name="topper" value="star" checked /><span><svg class="icon" aria-hidden="true"><use href="#i-star" /></svg><span>Star</span></span></label><label><input type="radio" name="topper" value="heart" /><span><svg class="icon" aria-hidden="true"><use href="#i-heart" /></svg><span>Heart</span></span></label><label><input type="radio" name="topper" value="paw" /><span><svg class="icon" aria-hidden="true"><use href="#i-paw" /></svg><span>Paw</span></span></label><label><input type="radio" name="topper" value="none" /><span><span>Nothing</span></span></label></fieldset>
+<fieldset class="choices icons"><legend>Company</legend><label><input type="radio" name="friend" value="dog" checked /><span><svg class="icon" aria-hidden="true"><use href="#i-paw" /></svg><span>A dog</span></span></label><label><input type="radio" name="friend" value="none" /><span><span>No one</span></span></label></fieldset>
+          <label for="tree-name">Your name</label>
+          <input id="tree-name" type="text" autocomplete="given-name" maxlength="40" required />
+          <label for="tree-greeting">A line for your friends (optional)</label>
+          <input id="tree-greeting" type="text" maxlength="140" />
+          <div class="opening-box">
+          <fieldset id="opening" class="choices two"><legend>When can the gifts be opened?</legend><label><input type="radio" name="opens" value="christmas" checked /><span><span>Christmas Day</span></span></label><label><input type="radio" name="opens" value="newyear" /><span><span>New Year’s Day</span></span></label><label><input type="radio" name="opens" value="day" /><span><span>Pick a day</span></span></label><label><input type="radio" name="opens" value="now" /><span><span>Right away</span></span></label>
+            <div id="day-row" hidden><label for="open-day">Opening day</label><input id="open-day" type="date" /></div>
+            <p class="small">Gifts stay closed until then, even for you. You can’t change the day later.</p></fieldset>
+          </div>
+          <div class="panel-end"><button class="button" id="studio-submit" type="submit">Create my tree</button><button class="plain" id="studio-back" type="button">Cancel</button></div>
+          <p class="status-line" id="studio-status" role="status"></p>
+        </form>
+        <form class="panel" id="gift-form" hidden>
+          <h2 id="gift-title" tabindex="-1">Leave a gift</h2>
+<fieldset class="choices icons three"><legend>Choose a gift</legend><label><input type="radio" name="kind" value="box" checked /><span><svg class="icon" aria-hidden="true"><use href="#i-gift" /></svg><span>Present</span></span></label><label><input type="radio" name="kind" value="heart" /><span><svg class="icon" aria-hidden="true"><use href="#i-heart" /></svg><span>Heart</span></span></label><label><input type="radio" name="kind" value="star" /><span><svg class="icon" aria-hidden="true"><use href="#i-star" /></svg><span>Star</span></span></label><label><input type="radio" name="kind" value="flower" /><span><svg class="icon" aria-hidden="true"><use href="#i-flower" /></svg><span>Flower</span></span></label><label><input type="radio" name="kind" value="paw" /><span><svg class="icon" aria-hidden="true"><use href="#i-paw" /></svg><span>Paw</span></span></label><label><input type="radio" name="kind" value="kite" /><span><svg class="icon" aria-hidden="true"><use href="#i-kite" /></svg><span>Kite</span></span></label></fieldset>
+<fieldset class="choices "><legend>Colour</legend><label><input type="radio" name="wrap" value="blue" checked /><span class="swatch w-blue"><span>Blue</span></span></label><label><input type="radio" name="wrap" value="red" /><span class="swatch w-red"><span>Red</span></span></label><label><input type="radio" name="wrap" value="gold" /><span class="swatch w-gold"><span>Gold</span></span></label><label><input type="radio" name="wrap" value="green" /><span class="swatch w-green"><span>Green</span></span></label><label><input type="radio" name="wrap" value="pink" /><span class="swatch w-pink"><span>Pink</span></span></label></fieldset>
+          <label for="gift-message">Your message</label>
+          <textarea id="gift-message" rows="4" maxlength="600"></textarea>
+          <input class="sr-only" id="gift-photo" type="file" accept="image/*" />
+          <label class="button button-outline photo-button" for="gift-photo"><svg class="icon" aria-hidden="true"><use href="#i-photo" /></svg><span>Add a photo</span></label>
+          <div id="photo-box" hidden><img id="photo-preview" alt="Your photo" /><button class="plain" id="photo-remove" type="button">Remove photo</button></div>
+          <label for="gift-from">Your name</label>
+          <input id="gift-from" type="text" autocomplete="name" maxlength="40" required />
+          <p class="small" id="promise"></p>
+          <div class="panel-end"><button class="button" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-gift" /></svg><span>Put it on the tree</span></button><button class="plain" id="gift-back" type="button">Cancel</button></div>
+          <p class="status-line" id="gift-status" role="status"></p>
+        </form>
+      </section>
+
+      <section class="shelf" id="shelf" aria-labelledby="shelf-title" hidden>
+        <div class="wrap"><h2 id="shelf-title">Your gifts</h2><p id="shelf-text"></p><ul id="shelf-list"></ul></div>
+      </section>
+
+      <section class="mine" id="mine" aria-labelledby="mine-title" hidden>
+        <div class="wrap"><h2 id="mine-title">Your trees</h2><div id="mine-list"></div></div>
+      </section>
+
+      <section class="how" data-for="home" aria-labelledby="how-title">
+        <div class="wrap">
+          <h2 id="how-title">How it works</h2>
+          <ol>
+            <li><span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-tree" /></svg></span><h3>Make your tree</h3><p>Pick a place, a colour, lights and what goes on top. No account needed.</p></li>
+            <li><span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-share" /></svg></span><h3>Send the link</h3><p>Friends leave gifts on your tree, each with a message or a photo inside.</p></li>
+            <li><span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-gift" /></svg></span><h3>Open them together</h3><p>On the day you chose, the gifts open. Share your favourites as a picture or on your tree.</p></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="dogs" aria-labelledby="dogs-title">
+        <div class="wrap">
+          <span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-paw" /></svg></span>
+          <div><h2 id="dogs-title">One more gift, for a street dog</h2><p>The trees are free. If you would like to, you can also help Rabin feed and care for street dogs in Gorkha.</p></div>
+          <button class="button" id="open-give" type="button"><svg class="icon" aria-hidden="true"><use href="#i-heart" /></svg><span>Help the dogs</span></button>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="give" aria-labelledby="give-title">
+      <form id="give-form" action="https://formsubmit.co/ajax/rabinpandey876@gmail.com" method="POST">
+        <div class="give-head"><h2 id="give-title">Help the dogs</h2><button class="close" type="button" data-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-close" /></svg></button></div>
+        <input class="trap" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <label for="give-amount">Amount in rupees</label>
+        <input id="give-amount" type="number" inputmode="numeric" min="10" step="1" value="100" required />
+        <div class="pay" id="pay">
+            <fieldset class="wallets"><legend>Choose a wallet</legend>
+              <label class="esewa"><input type="radio" name="wallet" value="esewa" checked /><span>eSewa</span></label>
+              <label class="khalti"><input type="radio" name="wallet" value="khalti" /><span>Khalti</span></label>
+            </fieldset>
+            <div class="panels">
+              <div class="wallet-panel esewa" style="text-align: center">
+                <p class="send-line"><span>Send</span> <strong class="pay-amount">Rs. 100</strong> <span>with eSewa</span></p>
+                <svg class="qr" style="width: min(100%, 300px); max-width: none; height: auto; margin: 0 auto 12px; border-radius: 16px" viewBox="0 0 41 41" role="img" aria-label="eSewa QR code for Rabin Pandey" shape-rendering="crispEdges"><path fill="#fff" d="M0 0h41v41H0z"/><path fill="#072f2d" d="M4 4h7v1h-7zM12 4h4v1h-4zM18 4h1v1h-1zM20 4h1v1h-1zM22 4h1v1h-1zM25 4h2v1h-2zM28 4h1v1h-1zM30 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM13 5h1v1h-1zM15 5h4v1h-4zM25 5h1v1h-1zM30 5h1v1h-1zM36 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM12 6h4v1h-4zM18 6h1v1h-1zM20 6h2v1h-2zM23 6h6v1h-6zM30 6h1v1h-1zM32 6h3v1h-3zM36 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM13 7h1v1h-1zM16 7h1v1h-1zM18 7h4v1h-4zM24 7h2v1h-2zM30 7h1v1h-1zM32 7h3v1h-3zM36 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM13 8h1v1h-1zM16 8h6v1h-6zM24 8h2v1h-2zM28 8h1v1h-1zM30 8h1v1h-1zM32 8h3v1h-3zM36 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM14 9h3v1h-3zM20 9h1v1h-1zM24 9h2v1h-2zM30 9h1v1h-1zM36 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h7v1h-7zM13 11h3v1h-3zM22 11h1v1h-1zM24 11h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM10 12h2v1h-2zM15 12h2v1h-2zM18 12h3v1h-3zM23 12h1v1h-1zM25 12h1v1h-1zM27 12h2v1h-2zM31 12h1v1h-1zM34 12h1v1h-1zM36 12h1v1h-1zM5 13h1v1h-1zM8 13h2v1h-2zM14 13h1v1h-1zM16 13h1v1h-1zM24 13h4v1h-4zM30 13h2v1h-2zM34 13h2v1h-2zM4 14h2v1h-2zM9 14h3v1h-3zM14 14h1v1h-1zM16 14h5v1h-5zM22 14h8v1h-8zM32 14h2v1h-2zM36 14h1v1h-1zM5 15h1v1h-1zM7 15h1v1h-1zM9 15h1v1h-1zM14 15h2v1h-2zM18 15h1v1h-1zM20 15h1v1h-1zM26 15h2v1h-2zM29 15h1v1h-1zM35 15h1v1h-1zM8 16h3v1h-3zM13 16h3v1h-3zM17 16h2v1h-2zM20 16h1v1h-1zM22 16h2v1h-2zM26 16h1v1h-1zM28 16h1v1h-1zM30 16h2v1h-2zM33 16h1v1h-1zM36 16h1v1h-1zM4 17h1v1h-1zM6 17h3v1h-3zM11 17h3v1h-3zM15 17h4v1h-4zM20 17h4v1h-4zM26 17h2v1h-2zM30 17h2v1h-2zM4 18h2v1h-2zM7 18h2v1h-2zM10 18h1v1h-1zM12 18h1v1h-1zM15 18h1v1h-1zM20 18h1v1h-1zM23 18h2v1h-2zM26 18h3v1h-3zM35 18h2v1h-2zM6 19h1v1h-1zM17 19h1v1h-1zM19 19h2v1h-2zM23 19h2v1h-2zM27 19h1v1h-1zM29 19h1v1h-1zM31 19h3v1h-3zM35 19h2v1h-2zM6 20h2v1h-2zM10 20h3v1h-3zM15 20h1v1h-1zM18 20h1v1h-1zM20 20h1v1h-1zM23 20h2v1h-2zM30 20h2v1h-2zM33 20h1v1h-1zM35 20h1v1h-1zM4 21h1v1h-1zM8 21h2v1h-2zM11 21h2v1h-2zM18 21h2v1h-2zM21 21h1v1h-1zM23 21h1v1h-1zM25 21h1v1h-1zM27 21h1v1h-1zM30 21h2v1h-2zM36 21h1v1h-1zM4 22h1v1h-1zM10 22h3v1h-3zM15 22h1v1h-1zM18 22h11v1h-11zM30 22h2v1h-2zM33 22h2v1h-2zM36 22h1v1h-1zM7 23h1v1h-1zM11 23h2v1h-2zM15 23h1v1h-1zM17 23h3v1h-3zM22 23h3v1h-3zM31 23h2v1h-2zM36 23h1v1h-1zM5 24h1v1h-1zM7 24h2v1h-2zM10 24h5v1h-5zM16 24h1v1h-1zM18 24h3v1h-3zM22 24h1v1h-1zM26 24h2v1h-2zM29 24h2v1h-2zM32 24h2v1h-2zM35 24h2v1h-2zM5 25h1v1h-1zM7 25h3v1h-3zM11 25h1v1h-1zM13 25h1v1h-1zM15 25h3v1h-3zM23 25h1v1h-1zM26 25h2v1h-2zM30 25h2v1h-2zM33 25h1v1h-1zM35 25h2v1h-2zM4 26h8v1h-8zM14 26h2v1h-2zM17 26h1v1h-1zM19 26h1v1h-1zM21 26h1v1h-1zM23 26h1v1h-1zM25 26h4v1h-4zM30 26h1v1h-1zM32 26h1v1h-1zM34 26h1v1h-1zM36 26h1v1h-1zM11 27h1v1h-1zM14 27h3v1h-3zM20 27h1v1h-1zM24 27h1v1h-1zM26 27h1v1h-1zM29 27h1v1h-1zM33 27h1v1h-1zM36 27h1v1h-1zM4 28h3v1h-3zM8 28h1v1h-1zM10 28h4v1h-4zM16 28h3v1h-3zM20 28h1v1h-1zM23 28h2v1h-2zM27 28h6v1h-6zM35 28h1v1h-1zM12 29h3v1h-3zM16 29h1v1h-1zM18 29h2v1h-2zM23 29h2v1h-2zM28 29h1v1h-1zM32 29h1v1h-1zM36 29h1v1h-1zM4 30h7v1h-7zM12 30h2v1h-2zM15 30h2v1h-2zM19 30h1v1h-1zM22 30h2v1h-2zM25 30h2v1h-2zM28 30h1v1h-1zM30 30h1v1h-1zM32 30h5v1h-5zM4 31h1v1h-1zM10 31h1v1h-1zM13 31h1v1h-1zM15 31h1v1h-1zM28 31h1v1h-1zM32 31h1v1h-1zM4 32h1v1h-1zM6 32h3v1h-3zM10 32h1v1h-1zM14 32h2v1h-2zM18 32h1v1h-1zM21 32h2v1h-2zM26 32h8v1h-8zM35 32h2v1h-2zM4 33h1v1h-1zM6 33h3v1h-3zM10 33h1v1h-1zM14 33h1v1h-1zM17 33h1v1h-1zM19 33h2v1h-2zM23 33h1v1h-1zM26 33h1v1h-1zM28 33h1v1h-1zM32 33h2v1h-2zM35 33h2v1h-2zM4 34h1v1h-1zM6 34h3v1h-3zM10 34h1v1h-1zM12 34h1v1h-1zM14 34h1v1h-1zM17 34h5v1h-5zM23 34h2v1h-2zM26 34h4v1h-4zM32 34h1v1h-1zM35 34h2v1h-2zM4 35h1v1h-1zM10 35h1v1h-1zM15 35h1v1h-1zM19 35h1v1h-1zM22 35h3v1h-3zM28 35h1v1h-1zM32 35h2v1h-2zM4 36h7v1h-7zM12 36h2v1h-2zM15 36h1v1h-1zM17 36h1v1h-1zM23 36h2v1h-2zM27 36h3v1h-3zM31 36h3v1h-3zM36 36h1v1h-1z"/></svg>
+                <p class="small" style="margin: 0 auto 4px">Rabin Pandey · <span>9806565929</span></p>
+                <button type="button" data-copy="9806565929" style="display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 6px 12px; border: 0; background: none; color: var(--accent); font-size: 1rem; font-weight: 600; cursor: pointer"><svg class="icon" aria-hidden="true"><use href="#i-copy" /></svg><span>Copy number</span></button>
+              </div>
+              <div class="wallet-panel khalti" style="text-align: center">
+                <p class="send-line"><span>Send</span> <strong class="pay-amount">Rs. 100</strong> <span>with Khalti</span></p>
+                <svg class="qr" style="width: min(100%, 300px); max-width: none; height: auto; margin: 0 auto 12px; border-radius: 16px" viewBox="0 0 41 41" role="img" aria-label="Khalti QR code for Rabin Pandey" shape-rendering="crispEdges"><path fill="#fff" d="M0 0h41v41H0z"/><path fill="#072f2d" d="M4 4h7v1h-7zM13 4h2v1h-2zM20 4h1v1h-1zM23 4h1v1h-1zM25 4h1v1h-1zM27 4h2v1h-2zM30 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM14 5h2v1h-2zM19 5h1v1h-1zM22 5h1v1h-1zM25 5h1v1h-1zM28 5h1v1h-1zM30 5h1v1h-1zM36 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM12 6h1v1h-1zM15 6h2v1h-2zM18 6h1v1h-1zM23 6h6v1h-6zM30 6h1v1h-1zM32 6h3v1h-3zM36 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM12 7h1v1h-1zM14 7h2v1h-2zM19 7h1v1h-1zM22 7h1v1h-1zM26 7h3v1h-3zM30 7h1v1h-1zM32 7h3v1h-3zM36 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM17 8h4v1h-4zM24 8h2v1h-2zM27 8h1v1h-1zM30 8h1v1h-1zM32 8h3v1h-3zM36 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h3v1h-3zM16 9h3v1h-3zM23 9h1v1h-1zM25 9h1v1h-1zM28 9h1v1h-1zM30 9h1v1h-1zM36 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h7v1h-7zM12 11h1v1h-1zM14 11h1v1h-1zM16 11h1v1h-1zM20 11h1v1h-1zM23 11h3v1h-3zM28 11h1v1h-1zM4 12h1v1h-1zM6 12h5v1h-5zM14 12h5v1h-5zM21 12h4v1h-4zM30 12h5v1h-5zM4 13h2v1h-2zM12 13h1v1h-1zM14 13h1v1h-1zM17 13h1v1h-1zM21 13h1v1h-1zM23 13h1v1h-1zM27 13h2v1h-2zM30 13h1v1h-1zM34 13h1v1h-1zM36 13h1v1h-1zM4 14h2v1h-2zM7 14h5v1h-5zM16 14h4v1h-4zM21 14h1v1h-1zM24 14h1v1h-1zM26 14h1v1h-1zM28 14h1v1h-1zM31 14h1v1h-1zM5 15h3v1h-3zM9 15h1v1h-1zM13 15h2v1h-2zM16 15h2v1h-2zM19 15h1v1h-1zM21 15h2v1h-2zM24 15h2v1h-2zM27 15h3v1h-3zM33 15h3v1h-3zM4 16h2v1h-2zM7 16h1v1h-1zM9 16h3v1h-3zM13 16h2v1h-2zM18 16h3v1h-3zM26 16h1v1h-1zM29 16h1v1h-1zM31 16h2v1h-2zM34 16h2v1h-2zM4 17h2v1h-2zM8 17h2v1h-2zM14 17h3v1h-3zM19 17h1v1h-1zM21 17h2v1h-2zM25 17h1v1h-1zM30 17h1v1h-1zM34 17h1v1h-1zM36 17h1v1h-1zM4 18h1v1h-1zM6 18h15v1h-15zM22 18h1v1h-1zM24 18h1v1h-1zM28 18h1v1h-1zM30 18h3v1h-3zM4 19h4v1h-4zM12 19h5v1h-5zM18 19h2v1h-2zM24 19h2v1h-2zM28 19h2v1h-2zM31 19h1v1h-1zM34 19h3v1h-3zM4 20h1v1h-1zM7 20h4v1h-4zM14 20h1v1h-1zM18 20h2v1h-2zM21 20h4v1h-4zM28 20h2v1h-2zM32 20h2v1h-2zM36 20h1v1h-1zM6 21h3v1h-3zM11 21h1v1h-1zM13 21h1v1h-1zM16 21h3v1h-3zM23 21h1v1h-1zM25 21h5v1h-5zM36 21h1v1h-1zM5 22h2v1h-2zM10 22h2v1h-2zM13 22h2v1h-2zM16 22h1v1h-1zM19 22h1v1h-1zM22 22h1v1h-1zM25 22h2v1h-2zM28 22h1v1h-1zM31 22h1v1h-1zM33 22h1v1h-1zM35 22h1v1h-1zM13 23h2v1h-2zM18 23h3v1h-3zM23 23h3v1h-3zM30 23h1v1h-1zM32 23h4v1h-4zM9 24h6v1h-6zM16 24h2v1h-2zM22 24h1v1h-1zM24 24h1v1h-1zM26 24h1v1h-1zM28 24h2v1h-2zM35 24h2v1h-2zM4 25h1v1h-1zM9 25h1v1h-1zM13 25h3v1h-3zM19 25h2v1h-2zM23 25h2v1h-2zM27 25h2v1h-2zM30 25h1v1h-1zM35 25h2v1h-2zM4 26h1v1h-1zM8 26h6v1h-6zM16 26h2v1h-2zM21 26h2v1h-2zM25 26h1v1h-1zM28 26h5v1h-5zM35 26h1v1h-1zM4 27h1v1h-1zM6 27h3v1h-3zM13 27h1v1h-1zM15 27h1v1h-1zM20 27h1v1h-1zM22 27h2v1h-2zM25 27h3v1h-3zM29 27h3v1h-3zM34 27h3v1h-3zM4 28h1v1h-1zM7 28h2v1h-2zM10 28h1v1h-1zM14 28h5v1h-5zM21 28h2v1h-2zM24 28h1v1h-1zM27 28h6v1h-6zM12 29h2v1h-2zM16 29h1v1h-1zM18 29h1v1h-1zM21 29h1v1h-1zM23 29h1v1h-1zM25 29h2v1h-2zM28 29h1v1h-1zM32 29h1v1h-1zM36 29h1v1h-1zM4 30h7v1h-7zM14 30h1v1h-1zM17 30h1v1h-1zM19 30h1v1h-1zM21 30h1v1h-1zM25 30h2v1h-2zM28 30h1v1h-1zM30 30h1v1h-1zM32 30h1v1h-1zM34 30h2v1h-2zM4 31h1v1h-1zM10 31h1v1h-1zM12 31h1v1h-1zM14 31h2v1h-2zM17 31h2v1h-2zM21 31h2v1h-2zM25 31h4v1h-4zM32 31h4v1h-4zM4 32h1v1h-1zM6 32h3v1h-3zM10 32h1v1h-1zM12 32h1v1h-1zM14 32h2v1h-2zM17 32h1v1h-1zM19 32h2v1h-2zM26 32h1v1h-1zM28 32h5v1h-5zM4 33h1v1h-1zM6 33h3v1h-3zM10 33h1v1h-1zM12 33h1v1h-1zM14 33h2v1h-2zM19 33h1v1h-1zM21 33h3v1h-3zM26 33h4v1h-4zM31 33h2v1h-2zM34 33h3v1h-3zM4 34h1v1h-1zM6 34h3v1h-3zM10 34h1v1h-1zM12 34h6v1h-6zM19 34h2v1h-2zM22 34h1v1h-1zM24 34h2v1h-2zM34 34h1v1h-1zM4 35h1v1h-1zM10 35h1v1h-1zM17 35h3v1h-3zM25 35h1v1h-1zM30 35h1v1h-1zM34 35h1v1h-1zM4 36h7v1h-7zM12 36h2v1h-2zM15 36h1v1h-1zM19 36h1v1h-1zM21 36h4v1h-4zM27 36h3v1h-3zM31 36h1v1h-1zM35 36h1v1h-1z"/></svg>
+                <p class="small" style="margin: 0 auto 4px">Rabin Pandey · <span>9806565929</span></p>
+                <button type="button" data-copy="9806565929" style="display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 6px 12px; border: 0; background: none; color: var(--accent); font-size: 1rem; font-weight: 600; cursor: pointer"><svg class="icon" aria-hidden="true"><use href="#i-copy" /></svg><span>Copy number</span></button>
+              </div>
+            </div>
+            <p class="sr-only" id="copy-status" role="status"></p>
+          </div>
+        <label for="giver">Your name (optional)</label>
+        <input id="giver" name="giver" type="text" autocomplete="name" maxlength="60" />
+        <label for="give-message">A message for Rabin (optional)</label>
+        <textarea id="give-message" name="message" rows="3" maxlength="500"></textarea>
+        <button class="button" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-send" /></svg><span>I’ve sent it, tell Rabin</span></button>
+        <p class="small">Money goes to Rabin’s personal wallet. This is not a registered charity.</p>
+        <p class="small">Send the money in your wallet app first. This button only emails Rabin your name, message and amount.</p>
+        <p class="give-status" id="give-status" role="status"></p>
+      </form>
+      <div class="done">
+        <span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-heart" /></svg></span>
+        <h2 id="done-title" tabindex="-1">Thank you from the dogs!</h2>
+        <p>Rabin has your message.</p>
+        <button class="button" type="button" data-close>Back to the tree</button>
+      </div>
+    </dialog>
+
+    <dialog id="gift-box" aria-labelledby="gift-sender">
+      <div class="give-head"><h2 id="gift-sender"></h2><button class="close" type="button" data-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-close" /></svg></button></div>
+      <img id="gift-picture" alt="" hidden />
+      <p id="gift-text"></p>
+      <label class="check" id="owner-share"><input id="show-everyone" type="checkbox" /><span>Show this gift to everyone with my tree link</span></label>
+      <button class="button" id="save-card" type="button"><svg class="icon" aria-hidden="true"><use href="#i-save" /></svg><span>Share as a picture</span></button>
+      <p class="status-line" id="box-status" role="status"></p>
+    </dialog>
+
+    <dialog id="share-box" aria-labelledby="share-title">
+      <div class="give-head"><h2 id="share-title">Share this tree</h2><button class="close" type="button" data-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-close" /></svg></button></div>
+      <label for="share-link">Link for friends</label>
+      <input id="share-link" type="text" readonly />
+      <div class="actions">
+        <button class="button" id="copy-link" type="button"><svg class="icon" aria-hidden="true"><use href="#i-copy" /></svg><span>Copy link</span></button>
+        <a class="button whatsapp" id="share-whatsapp" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp" /></svg><span>WhatsApp</span></a>
+        <button class="button button-outline" id="share-more" type="button"><svg class="icon" aria-hidden="true"><use href="#i-share" /></svg><span>More</span></button>
+      </div>
+      <div id="owner-link-box">
+        <h3>Keep your owner link</h3>
+        <p class="small">You need it to open your gifts on another phone, or if this browser is cleared. Don’t send it to anyone: it opens your gifts.</p>
+        <input id="owner-link" type="text" readonly hidden aria-label="Owner link" />
+        <div class="actions"><button class="button button-outline" id="copy-owner" type="button"><svg class="icon" aria-hidden="true"><use href="#i-shield" /></svg><span>Copy owner link</span></button><button class="plain danger" id="delete-tree" type="button">Delete this tree</button></div>
+      </div>
+      <p class="status-line" id="share-status" role="status"></p>
+    </dialog>
+
+    <footer class="site-footer">
+      <svg class="night" viewBox="0 0 1440 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <g fill="#fff" fill-opacity=".75"><circle cx="70" cy="40" r="2"/><circle cx="210" cy="80" r="1.5"/><circle cx="340" cy="28" r="2"/><circle cx="480" cy="66" r="1.5"/><circle cx="640" cy="34" r="2.2"/><circle cx="800" cy="72" r="1.5"/><circle cx="930" cy="24" r="2"/><circle cx="1090" cy="60" r="1.5"/><circle cx="1330" cy="90" r="2"/><circle cx="1400" cy="30" r="1.5"/></g><circle cx="1210" cy="62" r="30" fill="#e2f1ec"/><circle cx="1223" cy="53" r="26" fill="var(--teal)"/>
+        <path fill="#1a5f58" fill-opacity=".7" d="m0 190 150-96 90 56 160-104 130 110 150-80 120 90 170-120 130 110 140-70 200 110v70H0z"/>
+        <path fill="#0f4743" d="M0 206c200-50 420-40 660-14s480-30 780-6v80H0z"/>
+        <g transform="translate(250 186) scale(0.8)"><path fill="#0d3b38" d="M-30-34h60V2h-60z"/><path fill="#072624" d="m-38-32 14-20h48l14 20z"/><path class="lamp " fill="#ffb59e" d="M-20-24h12v12h-12zM8-24h12v12H8z"/></g><g transform="translate(330 180) scale(1)"><path fill="#0d3b38" d="M-30-34h60V2h-60z"/><path fill="#072624" d="m-38-32 14-20h48l14 20z"/><path class="lamp b" fill="#ffb59e" d="M-20-24h12v12h-12zM8-24h12v12H8z"/></g><g transform="translate(408 184) scale(0.7)"><path fill="#0d3b38" d="M-30-34h60V2h-60z"/><path fill="#072624" d="m-38-32 14-20h48l14 20z"/><path class="lamp " fill="#ffb59e" d="M-20-24h12v12h-12zM8-24h12v12H8z"/></g><g transform="translate(860 202) scale(0.8)"><path fill="#0d3b38" d="M-30-34h60V2h-60z"/><path fill="#072624" d="m-38-32 14-20h48l14 20z"/><path class="lamp b" fill="#ffb59e" d="M-20-24h12v12h-12zM8-24h12v12H8z"/></g><g transform="translate(935 200) scale(1)"><path fill="#0d3b38" d="M-30-34h60V2h-60z"/><path fill="#072624" d="m-38-32 14-20h48l14 20z"/><path class="lamp " fill="#ffb59e" d="M-20-24h12v12h-12zM8-24h12v12H8z"/></g><g transform="translate(1260 186) scale(0.75)"><path fill="#0d3b38" d="M-30-34h60V2h-60z"/><path fill="#072624" d="m-38-32 14-20h48l14 20z"/><path class="lamp b" fill="#ffb59e" d="M-20-24h12v12h-12zM8-24h12v12H8z"/></g>
+        <path fill="var(--teal-deep)" d="M0 238c240-10 480-12 720-8s480 2 720-4v40H0z"/>
+        <g class="walker"><g transform="translate(0 232)"><path d="M-2-46 22-22" stroke="#e2f1ec" stroke-width="1.500" fill="none"/><circle cx="-14" cy="-66" r="8" fill="#ffd9cc"/><path d="M-23-67c0-14 18-14 18-2-6-4-12-4-18 2z" fill="#072624"/><path d="M-24-34v-14a10 10 0 0 1 20 0v14z" fill="#ff8b6a"/><path class="leg" d="M-18-36-20 0" stroke="#9bd5ea" stroke-width="7" stroke-linecap="round"/><path class="leg b" d="M-10-36-8 0" stroke="#9bd5ea" stroke-width="7" stroke-linecap="round"/>
+          <path d="M26-18C18-24 18-32 22-36" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/><rect x="22" y="-24" width="34" height="14" rx="7" fill="#fff"/><path d="M48-20c0-14 8-18 16-16l8 5c2 4-2 7-8 7l-6 6z" fill="#fff"/><path d="M54-34c-6 2-6 10-2 12 5 0 6-8 2-12z" fill="#7a4632"/><path class="leg" d="M28-14 27 0M50-14 49 0" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path class="leg b" d="M33-14 34 0M45-14 46 0" stroke="#d9c6bb" stroke-width="4" stroke-linecap="round"/></g></g>
+      </svg>
+      <div class="footer-body">
+        <div class="wrap footer-grid">
+          <div class="footer-lead">
+            <p>Change is what happens when you stop waiting and start doing.</p>
+            <ul class="socials">
+              <li><a class="whatsapp" href="https://wa.me/9779806565929" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp" /></svg></a></li>
+              <li><a class="instagram" href="https://instagram.com/pandey_yay" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><svg class="icon" aria-hidden="true"><use href="#i-insta" /></svg></a></li>
+              <li><a class="email" href="mailto:rabinpandey876@gmail.com" aria-label="Email" title="Email"><svg class="icon" aria-hidden="true"><use href="#i-mail" /></svg></a></li>
+            </ul>
+          </div>
+          <nav aria-label="Footer"><h2>Explore</h2><ul><li><a href="../#about"><svg class="icon" aria-hidden="true"><use href="#i-user" /></svg>About</a></li><li><a href="../#work"><svg class="icon" aria-hidden="true"><use href="#i-work" /></svg>Work</a></li><li><a href="../#stories"><svg class="icon" aria-hidden="true"><use href="#i-pen" /></svg>Writing</a></li><li><a href="../#support"><svg class="icon" aria-hidden="true"><use href="#i-heart" /></svg>Support</a></li><li><a href="./"><svg class="icon" aria-hidden="true"><use href="#i-gift" /></svg>Gift trees</a></li><li><a href="../#contact"><svg class="icon" aria-hidden="true"><use href="#i-mail" /></svg>Contact</a></li></ul></nav>
+          <nav aria-label="Posts"><h2>Read</h2><ul><li><a href="../blogs/storytelling/"><svg class="icon" aria-hidden="true"><use href="#i-mic" /></svg>How I began speaking up</a></li><li><a href="../blogs/youth-voices/"><svg class="icon" aria-hidden="true"><use href="#i-users" /></svg>Why young people should be heard</a></li><li><a href="../blogs/blog3/"><svg class="icon" aria-hidden="true"><use href="#i-steps" /></svg>The first step is always the hardest</a></li></ul></nav>
+        </div>
+        <div class="wrap footer-end">
+          <span>© <span class="year">2026</span> Rabin Pandey<span>, Gorkha, Nepal</span></span>
+          <span class="clock" hidden><svg class="icon" aria-hidden="true"><use href="#i-clock" /></svg><span>In Gorkha it is now</span> <strong></strong></span>
+          <a href="#top">Back to top<svg class="icon" aria-hidden="true"><use href="#i-up" /></svg></a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

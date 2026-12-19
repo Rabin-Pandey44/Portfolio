@@ -9,25 +9,67 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
 
+  <link rel="stylesheet" href="../../style.css">
   <link rel="stylesheet" href="../blogstyles.css">
+  <script src="../../i18n.js" defer></script>
+  <script src="../../script.js" defer></script>
+  <link rel="icon" href="../../images/favicon.svg" type="image/svg+xml">
+<script>
+      try { document.documentElement.dataset.theme = localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); } catch { /* storage blocked: stay light */ }
+    </script>
 </head>
 
-<body>
-  <div class="wrapper">
-    <div class="header">
-      <a href="../" class="back-link">
-        <span>←</span>
-        <span>Back to Blogs</span>
-      </a>
+<body id="top">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <symbol id="i-paw" viewBox="0 0 24 24"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/></symbol>
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M12 17.5s-3.5-2-3.5-4.3a1.8 1.8 0 0 1 3.5-.6 1.8 1.8 0 0 1 3.5.6c0 2.300-3.500 4.300-3.500 4.300z"/></symbol>
+      <symbol id="i-mega" viewBox="0 0 24 24"><path d="m3 11 18-5v12L3 14z"/><path d="M11.600 16.800a3 3 0 1 1-5.800-1.600"/></symbol>
+      <symbol id="i-nosmoke" viewBox="0 0 24 24"><path d="M12 12H3a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1h13M18 8c0-2.500-2-2.500-2-5M21 12a1 1 0 0 1 1 1v2a1 1 0 0 1-.500.866M22 8c0-2.500-2-2.500-2-5M7 12v4M2 2l20 20"/></symbol>
+      <symbol id="i-cig" viewBox="0 0 24 24"><path d="M2 13h15v4H2zM20 13v4M22 13v4M7 13v4M18 9c0-3-3-2-3-5M22 9c0-4-3-3-3-6"/></symbol>
+      <symbol id="i-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol>
+      <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+      <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8M12 8v13M12 8C8 8 6 6.500 7 4.500S11 4 12 8c1-4 4-5.500 5-3.500S16 8 12 8z"/></symbol>
+      <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+      <symbol id="i-work" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2M2 13h20"/></symbol>
+      <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 20h9M16.500 3.500a2.120 2.120 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.800 4.600a5.500 5.500 0 0 0-7.800 0L12 5.700l-1-1.100a5.500 5.500 0 0 0-7.800 7.800l1 1L12 21.200l7.800-7.800 1-1a5.500 5.500 0 0 0 0-7.800z"/></symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24"><path d="M7.900 20A9 9 0 1 0 4 16.100L2 22z"/></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></symbol>
+      <symbol id="i-insta" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.500 6.500h.010"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+      <symbol id="i-cap" viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5zM6 12v5c3 3 9 3 12 0v-5M22 10v6"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+      <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
+      <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+      <symbol id="i-coins" viewBox="0 0 24 24"><circle cx="8" cy="8" r="6"/><path d="M18.090 10.370A6 6 0 1 1 10.340 18"/></symbol>
+      <symbol id="i-bowl" viewBox="0 0 24 24"><path d="M3 11h18l-2 9H5zM6 11c1-4 4-5 6-5s5 1 6 5"/></symbol>
+      <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/></symbol>
+      <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M16 4.200a4 4 0 0 1 0 7.600M19 21a7 7 0 0 0-3-5.700"/></symbol>
+      <symbol id="i-steps" viewBox="0 0 24 24"><path d="M3 20h5v-5h5v-5h5V5h3"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+      <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.600 13.500 6.800 4M15.400 6.500l-6.800 4"/></symbol>
+      <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="3" width="6" height="6" rx="1"/><rect x="3" y="15" width="6" height="6" rx="1"/><path d="M14 14h3v3M21 14v.010M14 21v-.010M18 21h3v-3"/></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20z"/></symbol>
+    </svg>
+  <header class="site-header notranslate">
+    <div class="wrap nav-wrap">
+      <a class="brand" href="../../">Rabin Pandey</a>
+      <a class="back-link" href="../"><svg class="icon" aria-hidden="true"><use href="#i-pen" /></svg><span>My writing</span></a>
+      <button class="theme-switch" type="button" role="switch" aria-checked="false" aria-label="Dark mode" title="Dark mode"><span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg></span></button>
     </div>
+    <div class="progress" aria-hidden="true"></div>
+  </header>
+  <div class="wrapper">
+    
 
-    <article class="blog-article">
+    <article class="blog-article" lang="en">
       <h1 class="blog-post-title">Why Youth's Voice Matters</h1>
 
       <div class="blog-post-meta">
-        <span>📅 December 11, 2025</span>
+        <span>December 11, 2025</span>
         <span>•</span>
         <span>Youth Empowerment</span>
         <span>•</span>
@@ -126,7 +168,7 @@
       <h2>Why Youth Voices Matter.. For the Country, Society, and Themselves</h2>
 
       <p>
-        oung people are not merely the inheritors of the future; we are the active shapers of it. We drive innovation, influence policy priorities, and ensure long-term resilience.
+        Young people are not merely the inheritors of the future; we are the active shapers of it. We drive innovation, influence policy priorities, and ensure long-term resilience.
         When we participate in civic life, governments are forced to address emerging needs—from updated education and climate action to securing our digital futures.
         Our fresh perspective refreshes social norms, pushes for inclusion, and identifies the gaps older generations often overlook.
         This participation isn't just a national service; it's intensely personal.
@@ -151,7 +193,7 @@
         <li><strong>Be Positive</strong></li>
         <li><strong>Fix Something Nearby</strong></li>
         <li><strong>Speak Up Against Unfairness</strong></li>
-        <li><strong>IDemand Better Schooling</strong></li>
+        <li><strong>Demand Better Schooling</strong></li>
         <li><strong>Encourage intergenerational collaboration</strong></li>
       </ol>
 
@@ -161,12 +203,38 @@
       </p>
     </article>
 
-    <div class="header">
-      <a href="../" class="back-link">
-        <span>←</span>
-        <span>Read More</span>
-      </a>
-    </div>
+    <nav class="more notranslate" aria-labelledby="more-title"><h2 id="more-title">Keep reading</h2><a href="../storytelling/"><span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-mic" /></svg></span><span>How I began speaking up</span><svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></a><a href="../blog3/"><span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-steps" /></svg></span><span>The first step is always the hardest</span><svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></a></nav>
   </div>
-</body>
+<footer class="site-footer notranslate">
+      <svg class="night" viewBox="0 0 1440 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <g fill="#fff" fill-opacity=".75"><circle cx="70" cy="40" r="2"/><circle cx="210" cy="80" r="1.5"/><circle cx="340" cy="28" r="2"/><circle cx="480" cy="66" r="1.5"/><circle cx="640" cy="34" r="2.2"/><circle cx="800" cy="72" r="1.5"/><circle cx="930" cy="24" r="2"/><circle cx="1090" cy="60" r="1.5"/><circle cx="1330" cy="90" r="2"/><circle cx="1400" cy="30" r="1.5"/></g><circle cx="1210" cy="62" r="30" fill="#e2f1ec"/><circle cx="1223" cy="53" r="26" fill="var(--teal)"/>
+        <path fill="#1a5f58" fill-opacity=".7" d="m0 190 150-96 90 56 160-104 130 110 150-80 120 90 170-120 130 110 140-70 200 110v70H0z"/>
+        <path fill="#0f4743" d="M0 206c200-50 420-40 660-14s480-30 780-6v80H0z"/>
+        <g transform="translate(250 186) scale(0.8)"><path fill="#0d3b38" d="M-30-34h60V2h-60z"/><path fill="#072624" d="m-38-32 14-20h48l14 20z"/><path class="lamp " fill="#ffb59e" d="M-20-24h12v12h-12zM8-24h12v12H8z"/></g><g transform="translate(330 180) scale(1)"><path fill="#0d3b38" d="M-30-34h60V2h-60z"/><path fill="#072624" d="m-38-32 14-20h48l14 20z"/><path class="lamp b" fill="#ffb59e" d="M-20-24h12v12h-12zM8-24h12v12H8z"/></g><g transform="translate(408 184) scale(0.7)"><path fill="#0d3b38" d="M-30-34h60V2h-60z"/><path fill="#072624" d="m-38-32 14-20h48l14 20z"/><path class="lamp " fill="#ffb59e" d="M-20-24h12v12h-12zM8-24h12v12H8z"/></g><g transform="translate(860 202) scale(0.8)"><path fill="#0d3b38" d="M-30-34h60V2h-60z"/><path fill="#072624" d="m-38-32 14-20h48l14 20z"/><path class="lamp b" fill="#ffb59e" d="M-20-24h12v12h-12zM8-24h12v12H8z"/></g><g transform="translate(935 200) scale(1)"><path fill="#0d3b38" d="M-30-34h60V2h-60z"/><path fill="#072624" d="m-38-32 14-20h48l14 20z"/><path class="lamp " fill="#ffb59e" d="M-20-24h12v12h-12zM8-24h12v12H8z"/></g><g transform="translate(1260 186) scale(0.75)"><path fill="#0d3b38" d="M-30-34h60V2h-60z"/><path fill="#072624" d="m-38-32 14-20h48l14 20z"/><path class="lamp b" fill="#ffb59e" d="M-20-24h12v12h-12zM8-24h12v12H8z"/></g>
+        <path fill="var(--teal-deep)" d="M0 238c240-10 480-12 720-8s480 2 720-4v40H0z"/>
+        <g class="walker"><g transform="translate(0 232)"><path d="M-2-46 22-22" stroke="#e2f1ec" stroke-width="1.500" fill="none"/><circle cx="-14" cy="-66" r="8" fill="#ffd9cc"/><path d="M-23-67c0-14 18-14 18-2-6-4-12-4-18 2z" fill="#072624"/><path d="M-24-34v-14a10 10 0 0 1 20 0v14z" fill="#ff8b6a"/><path class="leg" d="M-18-36-20 0" stroke="#9bd5ea" stroke-width="7" stroke-linecap="round"/><path class="leg b" d="M-10-36-8 0" stroke="#9bd5ea" stroke-width="7" stroke-linecap="round"/>
+          <path d="M26-18C18-24 18-32 22-36" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/><rect x="22" y="-24" width="34" height="14" rx="7" fill="#fff"/><path d="M48-20c0-14 8-18 16-16l8 5c2 4-2 7-8 7l-6 6z" fill="#fff"/><path d="M54-34c-6 2-6 10-2 12 5 0 6-8 2-12z" fill="#7a4632"/><path class="leg" d="M28-14 27 0M50-14 49 0" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path class="leg b" d="M33-14 34 0M45-14 46 0" stroke="#d9c6bb" stroke-width="4" stroke-linecap="round"/></g></g>
+      </svg>
+      <div class="footer-body">
+        <div class="wrap footer-grid">
+          <div class="footer-lead">
+            <p>Change is what happens when you stop waiting and start doing.</p>
+            <ul class="socials">
+              <li><a class="whatsapp" href="https://wa.me/9779806565929" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp" /></svg></a></li>
+              <li><a class="instagram" href="https://instagram.com/pandey_yay" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><svg class="icon" aria-hidden="true"><use href="#i-insta" /></svg></a></li>
+              <li><a class="email" href="mailto:rabinpandey876@gmail.com" aria-label="Email" title="Email"><svg class="icon" aria-hidden="true"><use href="#i-mail" /></svg></a></li>
+            </ul>
+          </div>
+          <nav aria-label="Footer"><h2>Explore</h2><ul><li><a href="../../#about"><svg class="icon" aria-hidden="true"><use href="#i-user" /></svg>About</a></li><li><a href="../../#work"><svg class="icon" aria-hidden="true"><use href="#i-work" /></svg>Work</a></li><li><a href="../../#stories"><svg class="icon" aria-hidden="true"><use href="#i-pen" /></svg>Writing</a></li><li><a href="../../#support"><svg class="icon" aria-hidden="true"><use href="#i-heart" /></svg>Support</a></li><li><a href="../../fundraise/"><svg class="icon" aria-hidden="true"><use href="#i-gift" /></svg>Gift trees</a></li><li><a href="../../#contact"><svg class="icon" aria-hidden="true"><use href="#i-mail" /></svg>Contact</a></li></ul></nav>
+          <nav aria-label="Posts"><h2>Read</h2><ul><li><a href="../../blogs/storytelling/"><svg class="icon" aria-hidden="true"><use href="#i-mic" /></svg>How I began speaking up</a></li><li><a href="../../blogs/youth-voices/"><svg class="icon" aria-hidden="true"><use href="#i-users" /></svg>Why young people should be heard</a></li><li><a href="../../blogs/blog3/"><svg class="icon" aria-hidden="true"><use href="#i-steps" /></svg>The first step is always the hardest</a></li></ul></nav>
+        </div>
+        <div class="wrap footer-end">
+          <span>© <span class="year">2026</span> Rabin Pandey<span>, Gorkha, Nepal</span></span>
+          <span class="clock" hidden><svg class="icon" aria-hidden="true"><use href="#i-clock" /></svg><span>In Gorkha it is now</span> <strong></strong></span>
+          <a href="#top">Back to top<svg class="icon" aria-hidden="true"><use href="#i-up" /></svg></a>
+        </div>
+      </div>
+    </footer>
+
+  </body>
 </html>

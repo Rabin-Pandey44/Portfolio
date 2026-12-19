@@ -1,0 +1,10 @@
+name = "rabin-trees"
+main = "worker.js"
+compatibility_date = "2025-10-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "trees"
+# Replace with the id printed by: npx wrangler d1 create trees
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"

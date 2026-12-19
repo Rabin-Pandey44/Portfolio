@@ -1,0 +1,13 @@
+{
+  "name": "tree-server",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "setup": "wrangler d1 migrations apply trees --local",
+    "dev": "wrangler dev",
+    "deploy": "wrangler d1 migrations apply trees --remote && wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.176.0"
+  }
+}
