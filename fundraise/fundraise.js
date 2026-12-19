@@ -1,4 +1,4 @@
-import { createWorld } from "./world.js";
+import { createWorld } from "./world.js?v=aec06f23";
 
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => document.querySelectorAll(selector);
