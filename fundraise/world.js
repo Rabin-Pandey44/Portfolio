@@ -8,9 +8,11 @@ const SCENES = {
   gorkha: { ground: 0x93bb74, hill: 0x6f93a8, wall: 0xb8522f, roof: 0x4a3428, snow: false, fall: 0xff9d2e },
   candy: { ground: 0xffdce8, hill: 0xf59dbd, wall: 0xa86a43, roof: 0xe0547f, snow: true, fall: 0xff8fb5 },
 };
-const LEAVES = { green: [0x1c6147, 0x379872], blue: [0x22339c, 0x5570f0], rose: [0xb0476b, 0xf08fae], white: [0xd0d7e4, 0xffffff], gold: [0xa8741a, 0xf0bd4a] };
+const LEAVES = { green: [0x1c6147, 0x379872], sage: [0x5d7a66, 0x93b59b], teal: [0x1d6670, 0x46a3ab], blue: [0x22339c, 0x5570f0], lavender: [0x7567ad, 0xb3a6e6], plum: [0x4b2556, 0x8c4f9a], rose: [0xb0476b, 0xf08fae], red: [0x8f1f1f, 0xd8473a], gold: [0xa8741a, 0xf0bd4a], ice: [0x7fb0cf, 0xd3ecf8], white: [0xd0d7e4, 0xffffff], black: [0x1d1f26, 0x4a4e5c] };
 const LIGHTS = { warm: [0xffc44d, 0xffc44d], party: [0xff4d3d, 0x46d17a, 0x4da8ff, 0xffc93d], blue: [0x5f9bff, 0xe6f0ff], off: [] };
-const WRAPS = { blue: [0x2848df, 0xffcb44], red: [0xc73a22, 0xffffff], gold: [0xffcb44, 0xc73a22], green: [0x227052, 0xffcb44], pink: [0xf08fae, 0xffffff] };
+const PAPERS = { blue: "#2848df", red: "#c73a22", gold: "#ffcb44", green: "#227052", pink: "#f08fae", white: "#f7f3e8", plum: "#6d3a7c" };
+const BAUBLES = { glass: [0x2848df, 0xffcb44, 0xc73a22, 0xefebde], gold: [0xffcb44, 0xe0a52c, 0xfff0c4], candy: [0xf08fae, 0xffffff, 0x8fd8e8, 0xffd36b], none: [] };
+const BOXES = ["box", "tall", "round"];
 const MOST = 60; // gifts drawn in 3D; the rest are still in the list on the page
 
 export function createWorld({ canvas, view, title, tray, tag, onGift }) {
@@ -112,7 +114,33 @@ export function createWorld({ canvas, view, title, tray, tag, onGift }) {
     return shape;
   };
   // Each shape is about 0.8 wide and centred, in a main and a second colour
+  const tieBow = (item, trim, y, size = 1) => [0.7, -0.7].forEach((tilt) => {
+    const loop = add(item, new THREE.TorusGeometry(0.1 * size, 0.03 * size, 8, 16), trim, -Math.sign(tilt) * 0.09 * size, y, 0);
+    loop.rotation.z = tilt;
+    loop.scale.x = 0.7;
+  });
+  const boxOf = (item, main, trim, w, h) => {
+    add(item, box(w, h, w), main, 0, h / 2, 0);
+    add(item, box(w + 0.08, 0.12, w + 0.08), main, 0, h + 0.04, 0);
+    add(item, box(0.13, h + 0.12, w + 0.1), trim, 0, (h + 0.12) / 2, 0);
+    add(item, box(w + 0.1, h + 0.12, 0.13), trim, 0, (h + 0.12) / 2, 0);
+    tieBow(item, trim, h + 0.18);
+  };
   const shapes = {
+    moon(item, main) {
+      const shape = new THREE.Shape();
+      shape.absarc(0, 0, 0.4, 0.9, Math.PI * 2 - 0.9, false);
+      shape.absarc(0.2, 0, 0.32, Math.PI * 2 - 1.35, 1.35, true);
+      add(item, outline(shape), main);
+    },
+    tall(item, main, trim) { boxOf(item, main, trim, 0.42, 0.78); },
+    round(item, main, trim) {
+      add(item, new THREE.CylinderGeometry(0.33, 0.33, 0.4, 32), main, 0, 0.2, 0);
+      add(item, new THREE.CylinderGeometry(0.37, 0.37, 0.12, 32), main, 0, 0.43, 0);
+      add(item, box(0.12, 0.505, 0.75), trim, 0, 0.253, 0);
+      add(item, box(0.75, 0.505, 0.12), trim, 0, 0.253, 0);
+      tieBow(item, trim, 0.57);
+    },
     star(item, main) { add(item, outline(starShape()), main); },
     heart(item, main) { add(item, outline(heartShape()), main); },
     paw(item, main) {
@@ -129,17 +157,7 @@ export function createWorld({ canvas, view, title, tray, tag, onGift }) {
       add(item, box(0.6, 0.03, 0.1), trim, 0, 0.06, 0);
       add(item, tube([[0, -0.36, 0], [0.08, -0.5, 0], [-0.04, -0.66, 0]], 0.02), trim);
     },
-    box(item, main, trim) {
-      add(item, box(0.6, 0.44, 0.6), main, 0, 0.22, 0);
-      add(item, box(0.68, 0.12, 0.68), main, 0, 0.48, 0);
-      add(item, box(0.13, 0.56, 0.7), trim, 0, 0.275, 0);
-      add(item, box(0.7, 0.56, 0.13), trim, 0, 0.275, 0);
-      [0.7, -0.7].forEach((tilt) => {
-        const loop = add(item, new THREE.TorusGeometry(0.1, 0.03, 8, 16), trim, -Math.sign(tilt) * 0.09, 0.62, 0);
-        loop.rotation.z = tilt;
-        loop.scale.x = 0.7;
-      });
-    },
+    box(item, main, trim) { boxOf(item, main, trim, 0.6, 0.44); },
   };
 
   /* ---------- Tree and surroundings, rebuilt when the look changes ---------- */
@@ -179,10 +197,11 @@ export function createWorld({ canvas, view, title, tray, tag, onGift }) {
       });
     }
     const [low, high] = span();
-    for (let i = 0; i < 18; i += 1) {
-      const y = low + 0.1 + (i / 18) * high * 0.9;
+    const colors = BAUBLES[look.baubles];
+    for (let i = 0; colors.length && i < 20; i += 1) {
+      const y = low + 0.1 + (i / 20) * high * 0.9;
       const angle = i * 2.4;
-      add(tree, ball(0.1, 2), paint([COLORS.teal, COLORS.coral, COLORS.rust, COLORS.mint][i % 4], { flatShading: false, roughness: 0.25 }), Math.sin(angle) * reach(y), y, Math.cos(angle) * reach(y));
+      add(tree, ball(0.1, 2), paint(colors[i % colors.length], { flatShading: false, roughness: 0.18, metalness: look.baubles === "gold" ? 0.35 : 0 }), Math.sin(angle) * reach(y), y, Math.cos(angle) * reach(y));
     }
     // Strands of lights that take turns
     const strands = LIGHTS[look.lights];
@@ -204,8 +223,8 @@ export function createWorld({ canvas, view, title, tray, tag, onGift }) {
     });
     clear(topper);
     topper.position.y = look.tree === "peepal" ? 5.65 : 5.85;
-    const shine = look.topper === "heart" ? paint(0xe8452f, { emissive: 0xc01f10, emissiveIntensity: 0.45 }) : paint(COLORS.coral, { emissive: 0xffa800, emissiveIntensity: 0.5 });
-    if (look.topper !== "none") shapes[look.topper](topper, shine, shine);
+    const shine = ["heart", "flower"].includes(look.topper) ? paint(0xe8452f, { emissive: 0xc01f10, emissiveIntensity: 0.45 }) : paint(COLORS.coral, { emissive: 0xffa800, emissiveIntensity: 0.5 });
+    if (look.topper !== "none") shapes[look.topper](topper, shine, paint(COLORS.coral));
   }
 
   function buildSetting() {
@@ -320,13 +339,49 @@ export function createWorld({ canvas, view, title, tray, tag, onGift }) {
   });
   const front = [[0.05, 0.3], [-0.5, 0.12], [0.55, 0.16], [-0.35, 0.5], [0.4, 0.55], [0.1, 0.72], [-0.85, 0.32], [0.9, 0.36], [0, 0.04], [-0.1, 0.86]];
 
+  // Wrapping paper, drawn once for each colour and pattern
+  const papers = new Map();
+  function wrapping({ wrap, paper, kind }) {
+    const pattern = BOXES.includes(kind) || paper === "shiny" ? paper : "plain";
+    const id = `${wrap} ${pattern}`;
+    if (!papers.has(id)) {
+      const look = { color: PAPERS[wrap], roughness: 0.45 };
+      if (pattern === "shiny") Object.assign(look, { roughness: 0.16, metalness: 0.45 });
+      if (pattern === "dots" || pattern === "stripes") {
+        const sheet = document.createElement("canvas");
+        sheet.width = 128; sheet.height = 128;
+        const ink = sheet.getContext("2d");
+        ink.fillStyle = PAPERS[wrap];
+        ink.fillRect(0, 0, 128, 128);
+        ink.fillStyle = ["gold", "white", "pink"].includes(wrap) ? "#c73a22" : "#fff7dc";
+        if (pattern === "dots") [[32, 32], [96, 96]].forEach(([x, y]) => { ink.beginPath(); ink.arc(x, y, 15, 0, 7); ink.fill(); });
+        else [10, 74].forEach((x) => ink.fillRect(x, 0, 22, 128));
+        const map = new THREE.CanvasTexture(sheet);
+        map.colorSpace = THREE.SRGBColorSpace;
+        map.wrapS = map.wrapT = THREE.RepeatWrapping;
+        map.repeat.set(2, 2);
+        Object.assign(look, { color: 0xffffff, map });
+      }
+      papers.set(id, new THREE.MeshStandardMaterial(look));
+    }
+    return papers.get(id);
+  }
+  function build(item, gift) {
+    const trim = paint(new THREE.Color(PAPERS[gift.ribbon]).getHex(), { flatShading: false, roughness: 0.4 });
+    shapes[gift.kind](item, wrapping(gift), trim);
+    if (!BOXES.includes(gift.kind)) tieBow(item, trim, 0.46, 0.9);
+  }
+
+  // The gift being wrapped, shown large on its own
+  const table = group(world, 0, 0.5, 0);
+
   function place(gift, index) {
-    const [main, trim] = WRAPS[gift.wrap].map((color) => paint(color, { flatShading: false, roughness: 0.45 }));
-    const before = items.filter((item) => (item.userData.kind === "box") === (gift.kind === "box")).length;
+    const boxed = BOXES.includes(gift.kind);
+    const before = items.filter((item) => item.userData.boxed === boxed).length;
     const item = group(giftGroup);
-    if (gift.kind === "box") {
+    if (boxed) {
       const [x, z] = ground[before % ground.length];
-      item.position.set(x, 0.03 + Math.floor(before / ground.length) * 0.62, z);
+      item.position.set(x, 0.03 + Math.floor(before / ground.length) * 0.72, z);
       item.rotation.y = x * 0.35 + before;
     } else {
       const [low, high] = span();
@@ -336,8 +391,8 @@ export function createWorld({ canvas, view, title, tray, tag, onGift }) {
       item.rotation.y = angle;
       item.scale.setScalar(0.72);
     }
-    shapes[gift.kind](item, main, trim);
-    item.userData = { index, kind: gift.kind, home: item.position.y, born: -1e6 };
+    build(item, gift);
+    item.userData = { index, boxed, home: item.position.y, born: -1e6 };
     return item;
   }
   let current = [];
@@ -462,8 +517,9 @@ export function createWorld({ canvas, view, title, tray, tag, onGift }) {
     dog.position.y = 0.03 + (calm ? 0 : Math.abs(Math.sin(hop * Math.PI * 2)) * 0.5);
     kite.position.y = 4.9 + Math.sin(time * 0.9) * 0.25;
     kite.rotation.z = -0.25 + Math.sin(time * 0.7) * 0.18;
-    items.forEach((item, i) => { if (item.userData.kind !== "box") item.rotation.z = Math.sin(time * 1.3 + i) * 0.09; });
+    items.forEach((item, i) => { if (!item.userData.boxed) item.rotation.z = Math.sin(time * 1.3 + i) * 0.09; });
 
+    table.rotation.y = calm ? 0.5 : 0.5 + time * 0.6;
     tag.hidden = !fresh;
     if (fresh) {
       // Falls in, then bounces to rest
@@ -473,7 +529,7 @@ export function createWorld({ canvas, view, title, tray, tag, onGift }) {
       if (age > 0.45 && !fresh.userData.landed) { fresh.userData.landed = true; burst(fresh.position, 16); }
       world.updateMatrixWorld();
       fresh.getWorldPosition(spot);
-      spot.y += fresh.userData.kind === "box" ? 1 : 0.5;
+      spot.y += fresh.userData.boxed ? 1.05 : 0.6;
       spot.project(camera);
       tag.style.transform = `translate(${((spot.x + 1) / 2) * view.clientWidth}px, ${((1 - spot.y) / 2) * view.clientHeight}px) translate(-50%, -100%)`;
     }
@@ -514,12 +570,22 @@ export function createWorld({ canvas, view, title, tray, tag, onGift }) {
       look = { ...next };
       growTree();
       buildSetting();
-      dog.visible = look.friend === "dog";
+      dog.visible = look.friend === "dog" && !table.children.length;
       hat.visible = look.scene !== "gorkha";
       setTheme();
       drawGifts();
     },
     setGifts(list) { current = list; drawGifts(); },
+    // Shows only this gift, large, while it is being wrapped; null brings the tree back
+    wrap(gift) {
+      clear(table);
+      [tree, setting, topper, giftGroup, kite].forEach((item) => { item.visible = !gift; });
+      dog.visible = !gift && look.friend === "dog";
+      if (!gift) return;
+      const item = group(table, 0, BOXES.includes(gift.kind) ? 0 : 1.9, 0);
+      item.scale.setScalar(gift.kind === "tall" ? 4.2 : 4.8);
+      build(item, gift);
+    },
     // Shows one more gift falling in, replacing the last one shown this way
     drop(gift) {
       if (fresh) { clear(fresh); giftGroup.remove(fresh); items.pop(); }

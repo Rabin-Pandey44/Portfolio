@@ -104,6 +104,28 @@ themeSwitch?.addEventListener("click", () => {
   store.set("theme", next);
 });
 
+// Footer scene: night, dawn, day or dusk, from the real sunrise and sunset in Gorkha (28.0° N, 84.63° E).
+function skyInGorkha() {
+  const local = new Date(Date.now() + 5.75 * 3600000); // Nepal is UTC+5:45 all year
+  const hour = local.getUTCHours() + local.getUTCMinutes() / 60;
+  const day = (Date.UTC(local.getUTCFullYear(), local.getUTCMonth(), local.getUTCDate()) - Date.UTC(local.getUTCFullYear(), 0, 1)) / 86400000;
+  const turn = (2 * Math.PI * (day - 80)) / 365;
+  const tilt = 0.4093 * Math.sin(turn); // how far north the sun is
+  const drift = (9.87 * Math.sin(2 * turn) - 7.53 * Math.cos(turn) - 1.5 * Math.sin(turn)) / 60; // sundial against clock
+  const noon = 12 + (86.25 - 84.63) / 15 - drift;
+  const latitude = (28 * Math.PI) / 180;
+  const half = (Math.acos((Math.sin(-0.0145) - Math.sin(latitude) * Math.sin(tilt)) / (Math.cos(latitude) * Math.cos(tilt))) * 12) / Math.PI;
+  if (Math.abs(hour - (noon - half)) < 0.6) return "dawn";
+  if (Math.abs(hour - (noon + half)) < 0.6) return "dusk";
+  return Math.abs(hour - noon) < half ? "day" : "night";
+}
+const footer = document.querySelector(".site-footer");
+if (footer) {
+  const paintSky = () => { footer.dataset.time = skyInGorkha(); };
+  paintSky();
+  setInterval(paintSky, 30000);
+}
+
 // Footer: current year and the time in Gorkha.
 document.querySelectorAll(".year").forEach((year) => { year.textContent = String(new Date().getFullYear()); });
 const clock = document.querySelector(".clock");
@@ -162,12 +184,47 @@ if (pay) {
   });
 }
 
-// Contact form: sends without leaving the page, through formsubmit.co.
+// Email goes through formsubmit.co, which can take over a minute. Returns "sent", "inactive", "failed" or "local".
+// It only runs on the real website: every test elsewhere would make FormSubmit email Rabin a setup link.
+window.sendMail = async (address, data, onSlow) => {
+  if (!/^(www\.)?rabinpande\.com\.np$/.test(window.location.hostname)) return "local";
+  const waiting = new AbortController();
+  const slow = setTimeout(onSlow, 8000);
+  const limit = setTimeout(() => waiting.abort(), 120000);
+  try {
+    const response = await fetch(address, { method: "POST", headers: { Accept: "application/json" }, body: data, signal: waiting.signal });
+    const result = await response.json();
+    if (response.ok && String(result.success) === "true") return "sent";
+    return /activat/i.test(result.message) ? "inactive" : "failed";
+  } catch {
+    return "failed";
+  } finally {
+    clearTimeout(slow);
+    clearTimeout(limit);
+  }
+};
+// A button that opens WhatsApp with the same message already written.
+window.offerWhatsApp = (status, words) => {
+  const link = document.createElement("a");
+  link.className = "button";
+  link.style.cssText = "margin-top: 12px; border-color: #0f7a40; background: #0f7a40; color: #fff";
+  link.href = `https://wa.me/9779806565929?text=${encodeURIComponent(words)}`;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  link.textContent = translate("Send it on WhatsApp");
+  status.append(document.createElement("br"), link);
+};
+
+// Contact form
 const contactForm = document.querySelector("#contact-form");
 const formFeedback = document.querySelector("#form-feedback");
 function showFeedback(message) {
   formFeedback.dataset.message = message;
   formFeedback.textContent = translate(message);
+  if (!message.startsWith("Thank you")) {
+    const { name, email, message: text } = contactForm.elements;
+    window.offerWhatsApp(formFeedback, [text.value, name.value, email.value].filter(Boolean).join("\n"));
+  }
 }
 
 if (contactForm && formFeedback) {
@@ -178,38 +235,20 @@ if (contactForm && formFeedback) {
     event.preventDefault();
     if (submitButton.disabled) return;
 
-    const idleLabel = submitLabel.textContent;
     submitButton.disabled = true;
     submitLabel.textContent = translate("Sending…");
     formFeedback.textContent = "";
-    // The email service can be slow: say so after 6 seconds and stop waiting after 40.
-    const waiting = new AbortController();
-    const slow = setTimeout(() => showFeedback("Still sending. This can take a little while…"), 6000);
-    const limit = setTimeout(() => waiting.abort(), 40000);
-
-    let sent = false;
-    try {
-      const response = await fetch(contactForm.action.replace("formsubmit.co/", "formsubmit.co/ajax/"), {
-        method: "POST",
-        headers: { Accept: "application/json" },
-        body: new FormData(contactForm),
-        signal: waiting.signal,
-      });
-      const result = await response.json();
-      sent = response.ok && String(result.success) === "true";
-    } catch {
-      sent = false;
-    }
-    clearTimeout(slow);
-    clearTimeout(limit);
-
-    if (sent) contactForm.reset();
-    showFeedback(sent
-      ? "Thank you! Your message has been sent."
-      : waiting.signal.aborted
-      ? "The email service is not answering, so your message may not have arrived. Your text is still here. Please try again later, or use WhatsApp or email."
-      : "Sorry, your message could not be sent. Please try again, or use WhatsApp or email.");
-    submitLabel.textContent = idleLabel;
+    delete formFeedback.dataset.message;
+    const address = contactForm.action.replace("formsubmit.co/", "formsubmit.co/ajax/");
+    const result = await window.sendMail(address, new FormData(contactForm), () => showFeedback("The email service is slow right now. Keep this page open, or use WhatsApp."));
+    showFeedback({
+      sent: "Thank you! Your message has been sent.",
+      local: "Email only works on rabinpande.com.np. Please use WhatsApp. Your text is ready.",
+      inactive: "Email is not switched on yet, so your message did not arrive. Please use WhatsApp. Your text is ready.",
+      failed: "The email service did not answer, so your message may not have arrived. Please use WhatsApp. Your text is ready.",
+    }[result]);
+    if (result === "sent") contactForm.reset();
+    submitLabel.textContent = translate("Send message");
     submitButton.disabled = false;
   });
 }

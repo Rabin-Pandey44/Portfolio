@@ -1,8 +1,10 @@
-import { createWorld } from "./world.js?v=aec06f23";
+import { createWorld } from "./world.js?v=f7ddf408";
 
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => document.querySelectorAll(selector);
-const API = document.querySelector('meta[name="tree-api"]').content.replace(/\/$/, ""); // empty = this same site
+// The real website is only files, so it talks to the tree server at this address. Anywhere else the server is on the same site.
+const REAL_SITE = "rabinpande.com.np";
+const API = window.location.hostname === REAL_SITE ? document.querySelector('meta[name="tree-api"]').content.replace(/\/$/, "") : "";
 const stage = $("#stage");
 const view = $("#view");
 const studio = $("#studio");
@@ -15,8 +17,9 @@ const dateText = (time) => new Intl.DateTimeFormat(isNepali() ? "ne-NP" : "en-GB
 
 /* ---------- Talking to the server ---------- */
 
-async function api(method, path, { key, body, blob } = {}) {
+async function api(method, path, { key, undo, body, blob } = {}) {
   const headers = {};
+  if (undo) headers.Authorization = `Undo ${undo}`;
   if (key) headers.Authorization = `Bearer ${key}`;
   if (body && !(body instanceof FormData)) { headers["Content-Type"] = "application/json"; body = JSON.stringify(body); }
   const response = await fetch(`${API}/api${path}`, { method, headers, body });
@@ -29,7 +32,8 @@ function problem(error) {
   if (error.status === 429) return "Too many at once. Please try again in an hour.";
   if (error.status === 409) return "This tree is full. It already has 300 gifts.";
   if (error.status === 413) return "This photo is too large. Please try a smaller one.";
-  return "That did not work. Check your internet and try again.";
+  if (!error.status || error.status >= 500) return "The tree server is resting right now. Nothing is lost here: please try again later.";
+  return "That did not work. Please try again.";
 }
 
 /* ---------- Trees made on this device: their secret keys stay in this browser ---------- */
@@ -45,10 +49,20 @@ let storageBlocked = false;
 function saveTrees() {
   try { localStorage.setItem("trees", JSON.stringify(myTrees)); } catch { storageBlocked = true; }
 }
-function remember(id, key, name) {
-  myTrees = [...myTrees.filter((tree) => tree.id !== id), { id, key, name }];
+function remember(id, key, name, code) {
+  const before = myTrees.find((tree) => tree.id === id);
+  myTrees = [...myTrees.filter((tree) => tree.id !== id), { id, key, name, code: code || before?.code }];
   saveTrees();
 }
+const myCode = () => myTrees.find((item) => item.id === treeId)?.code;
+
+// Small lists kept on this device: gifts already unwrapped, and gifts sent that can still be taken back
+const keep = {
+  read(name) { try { const list = JSON.parse(localStorage.getItem(name) || "[]"); return Array.isArray(list) ? list : []; } catch { return []; } },
+  write(name, list) { try { localStorage.setItem(name, JSON.stringify(list.slice(-500))); } catch { /* storage blocked */ } },
+};
+let unwrapped = new Set(keep.read("unwrapped"));
+let sentGifts = keep.read("sent-gifts").filter((gift) => /^\w{16}$/.test(gift?.id) && /^\w{24}$/.test(gift?.undo) && gift.at > Date.now() - DAY);
 
 const params = new URLSearchParams(window.location.search);
 const treeId = /^\w{10}$/.test(params.get("t") || "") ? params.get("t") : null;
@@ -56,12 +70,13 @@ const treeId = /^\w{10}$/.test(params.get("t") || "") ? params.get("t") : null;
 const linkKey = window.location.hash.match(/^#key=(\w{24})$/)?.[1];
 if (linkKey) window.history.replaceState(null, "", window.location.pathname + window.location.search);
 let key = linkKey || myTrees.find((tree) => tree.id === treeId)?.key || null;
-const friendLink = () => new URL(`?t=${treeId}`, window.location.href.split(/[?#]/)[0]).href;
+// Temporary tunnel addresses change, so links always use the real website when the page is opened through one.
+const friendLink = () => new URL(`?t=${treeId}`, window.location.hostname.endsWith(".trycloudflare.com") ? `https://${REAL_SITE}/fundraise/` : window.location.href.split(/[?#]/)[0]).href;
 
 /* ---------- What is on screen ---------- */
 
-const DEFAULT_LOOK = { scene: "winter", tree: "pine", color: "green", lights: "warm", topper: "star", friend: "dog" };
-const SAMPLE = [["box", "blue"], ["heart", "red"], ["box", "red"], ["star", "gold"], ["flower", "pink"], ["box", "gold"], ["paw", "blue"], ["kite", "pink"]].map(([kind, wrap]) => ({ kind, wrap }));
+const DEFAULT_LOOK = { scene: "winter", tree: "pine", color: "green", lights: "warm", topper: "star", friend: "dog", baubles: "glass" };
+const SAMPLE = [["box", "blue", "gold", "dots"], ["heart", "red", "white", "plain"], ["tall", "pink", "white", "plain"], ["star", "gold", "red", "shiny"], ["flower", "pink", "gold", "plain"], ["round", "plum", "gold", "stripes"], ["paw", "blue", "gold", "plain"], ["kite", "pink", "blue", "plain"], ["box", "red", "white", "stripes"]].map(([kind, wrap, ribbon, paper]) => ({ kind, wrap, ribbon, paper }));
 let mode = "home"; // home, make, loading, missing, offline, guest, owner, give, sent
 let tree = null;
 let clockGap = 0; // server time minus this device's time
@@ -83,11 +98,11 @@ function titles() {
   const when = !tree ? "" : tree.opened ? t("The tree is open!") : `${t("Opens on {date}", { date: dateText(tree.openAt) })} · ${left > DAY ? t("{n} days to go", { n: Math.ceil(left / DAY) }) : t("less than a day to go")}`;
   const own = [t("{name}’s tree", { name }), tree?.greeting || "", `${gifts} · ${when}`];
   return {
-    home: [t("Let your friends fill your tree."), t("Make a tree, send the link, and get messages and photos from people you love."), ""],
+    home: [t("Fill a tree with love."), t("Make it yours, send the link, and unwrap messages and photos from your friends."), ""],
     make: ["", "", ""],
     loading: [t("Finding the tree…"), "", ""],
     missing: [t("This tree is not here."), t("The link may be wrong, or its owner removed it."), ""],
-    offline: [t("We can’t reach the trees."), t("Check your internet and try again in a moment."), ""],
+    offline: [t("The trees are resting."), t("We can’t reach them right now. Your gifts are safe. Please try again later."), ""],
     guest: own, owner: own,
     give: own,
     sent: [t("Your gift is on the tree!"), tree?.opened ? t("{name} can open it now.", { name }) : t("{name} can open it on {date}.", { name, date: tree ? dateText(tree.openAt) : "" }), ""],
@@ -113,7 +128,15 @@ function render() {
   $("#promise").textContent = tree?.opened
     ? t("{name} can read this right away, and may choose to share it with others.", { name: tree.name })
     : t("Your gift stays closed until the tree opens. Then {name} can read it, and may choose to share it with others.", { name: tree?.name || "" });
+  const left = waitingGifts().length;
+  $("#open-all").hidden = !(mode === "owner" && left);
+  $("#open-all span").textContent = left === 1 ? t("Open 1 gift") : t("Open {n} gifts", { n: left });
+  if (mode === "sent") {
+    $("#tell-owner span").textContent = t("Tell {name}", { name: tree.name });
+    $("#tell-owner").href = `https://wa.me/?text=${encodeURIComponent(`${t("I left a gift on your tree!")} ${friendLink()}`)}`;
+  }
   renderShelf();
+  renderSent();
   renderMine();
   setMood();
 }
@@ -130,7 +153,37 @@ function renderMine() {
   }));
 }
 
-const iconFor = { box: "gift", heart: "heart", star: "star", flower: "flower", paw: "paw", kite: "kite" };
+// Gifts you left on this tree from this device
+function renderSent() {
+  const list = tree && !tree.opened && ["guest", "sent"].includes(mode) ? sentGifts.filter((gift) => gift.tree === treeId && gift.at > Date.now() - DAY) : [];
+  $("#sent-gifts").hidden = !list.length;
+  $("#sent-list").replaceChildren(...list.map((gift) => {
+    const item = document.createElement("li");
+    item.append(icon(iconFor[gift.kind]), t("From {name}", { name: gift.from }));
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "plain danger";
+    button.textContent = t("Take it back");
+    button.addEventListener("click", async () => {
+      if (!window.confirm(t("Take this gift back? Its message and photo will be deleted."))) return;
+      button.disabled = true;
+      try { await api("DELETE", `/gifts/${gift.id}`, { undo: gift.undo }); } catch (error) {
+        if (error.status !== 404) {
+          button.disabled = false;
+          $("#sent-status").textContent = t(error.status === 410 ? "It is too late to take this gift back." : problem(error));
+          return;
+        }
+      }
+      sentGifts = sentGifts.filter((other) => other.id !== gift.id);
+      keep.write("sent-gifts", sentGifts);
+      await load();
+    });
+    item.append(button);
+    return item;
+  }));
+}
+
+const iconFor = { tall: "tall", round: "round", box: "gift", heart: "heart", star: "star", flower: "flower", paw: "paw", kite: "kite" };
 function icon(name) {
   const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
   svg.setAttribute("class", "icon");
@@ -141,6 +194,7 @@ function icon(name) {
   return svg;
 }
 const canOpen = (gift) => gift?.message !== undefined;
+const waitingGifts = () => (tree?.owner ? tree.gifts.filter((gift) => canOpen(gift) && !unwrapped.has(gift.id)) : []);
 
 function renderShelf() {
   const shelf = $("#shelf");
@@ -158,7 +212,7 @@ function renderShelf() {
     const from = document.createElement("b");
     from.textContent = t("From {name}", { name: gift.from });
     const hint = document.createElement("small");
-    hint.textContent = canOpen(gift) ? t(gift.shared && tree.owner ? "Shared with everyone" : "Tap to open") : t("Still closed");
+    hint.textContent = canOpen(gift) ? t(gift.shared && tree.owner ? "Shared with everyone" : tree.owner && unwrapped.has(gift.id) ? "Look again" : "Tap to open") : t("Still closed");
     button.append(icon(iconFor[gift.kind]), from, hint);
     button.disabled = !canOpen(gift);
     button.addEventListener("click", () => openGift(tree.gifts.indexOf(gift)));
@@ -195,7 +249,7 @@ async function load({ quiet = false } = {}) {
     const justOpened = tree && !tree.opened && next.opened;
     tree = next;
     if (tree.owner) remember(tree.id, key, tree.name);
-    else if (key) { key = null; }
+    else key = null;
     if (!quiet) mode = tree.owner ? "owner" : "guest";
     if (mode !== "give" && mode !== "make") world?.setGifts(tree.gifts);
     render();
@@ -273,7 +327,10 @@ async function whileBusy(form, status, work) {
   if (button.disabled) return;
   button.disabled = true;
   status.textContent = t("One moment…");
-  try { await work(); status.textContent = ""; } catch (error) { status.textContent = t(error.say || problem(error)); }
+  try { await work(); status.textContent = ""; } catch (error) {
+    status.textContent = t(error.say || problem(error));
+    if (error.words) window.offerWhatsApp(status, error.words);
+  }
   button.disabled = false;
 }
 studio.addEventListener("submit", (event) => {
@@ -287,7 +344,7 @@ studio.addEventListener("submit", (event) => {
       return;
     }
     const made = await api("POST", "/trees", { body: { ...body, openAt: openingTime() } });
-    remember(made.id, made.key, body.name.trim());
+    remember(made.id, made.key, body.name.trim(), made.code);
     // If this browser refuses to store anything, carry the key in the address so the owner can save it.
     window.location.href = `./?t=${made.id}&new${storageBlocked ? `#key=${made.key}` : ""}`;
   });
@@ -295,15 +352,28 @@ studio.addEventListener("submit", (event) => {
 
 /* ---------- Leaving a gift ---------- */
 
-const chosenGift = () => ({ kind: giftForm.elements.kind.value, wrap: giftForm.elements.wrap.value });
+const chosenGift = () => Object.fromEntries(["kind", "wrap", "ribbon", "paper"].map((name) => [name, giftForm.elements[name].value]));
 let photo = null;
-giftForm.addEventListener("change", (event) => { if (["kind", "wrap"].includes(event.target.name)) world?.drop(chosenGift()); });
-$$("[data-give]").forEach((button) => button.addEventListener("click", () => {
+function wrapStep() {
+  $("#wrap-step").hidden = false;
+  $("#message-step").hidden = true;
+  $("#patterns").hidden = !["box", "tall", "round"].includes(chosenGift().kind);
+  world?.wrap(chosenGift());
+}
+function messageStep() {
+  $("#wrap-step").hidden = true;
+  $("#message-step").hidden = false;
+  world?.wrap(null);
   world?.setGifts(tree.gifts);
-  go("give");
   world?.drop(chosenGift());
-}));
-$("#gift-back").addEventListener("click", () => { world?.setGifts(tree.gifts); go("guest"); });
+  window.scrollTo({ top: 0 });
+  $("#message-title").focus({ preventScroll: true });
+}
+giftForm.addEventListener("change", (event) => { if (["kind", "wrap", "ribbon", "paper"].includes(event.target.name)) wrapStep(); });
+$$("[data-give]").forEach((button) => button.addEventListener("click", () => { go("give"); wrapStep(); }));
+$("#to-message").addEventListener("click", messageStep);
+$("#to-wrapping").addEventListener("click", () => { wrapStep(); window.scrollTo({ top: 0 }); $("#gift-title").focus({ preventScroll: true }); });
+$("[data-gift-back]").addEventListener("click", () => { world?.wrap(null); world?.setGifts(tree.gifts); go("guest"); });
 
 // Makes the photo small enough to send. Redrawing it also drops hidden details such as where it was taken.
 async function shrink(file) {
@@ -353,6 +423,8 @@ $("#photo-remove").addEventListener("click", () => { photoTurn += 1; photo = nul
 
 giftForm.addEventListener("submit", (event) => {
   event.preventDefault();
+  if ($("#message-step").hidden) { messageStep(); return; }
+  if (!giftForm.reportValidity()) return;
   whileBusy(giftForm, $("#gift-status"), async () => {
     const message = $("#gift-message").value.trim();
     if (!message && !photo) throw Object.assign(new Error("Empty gift"), { say: "Write a message or add a photo first." });
@@ -361,13 +433,16 @@ giftForm.addEventListener("submit", (event) => {
     body.set("message", message);
     Object.entries(chosenGift()).forEach(([name, value]) => body.set(name, value));
     if (photo) body.set("photo", photo, "photo.jpg");
-    await api("POST", `/trees/${treeId}/gifts`, { body });
+    const { id, undo } = await api("POST", `/trees/${treeId}/gifts`, { body });
+    sentGifts.push({ tree: treeId, id, undo, at: Date.now(), kind: chosenGift().kind, from: $("#gift-from").value.trim() });
+    keep.write("sent-gifts", sentGifts);
     tree.gifts.push(chosenGift());
     $("#gift-message").value = "";
     photo = null;
     showPhoto();
     go("sent");
     world?.celebrate(tree.gifts.length - 1);
+    chime();
   });
 });
 
@@ -375,38 +450,69 @@ giftForm.addEventListener("submit", (event) => {
 
 const giftBox = $("#gift-box");
 let opened = null;
-async function openGift(index) {
+function openGift(index) {
   const gift = tree?.gifts[index];
   if (!canOpen(gift) || !["owner", "guest"].includes(mode)) return;
-  opened = { gift, photo: null };
-  const mine = opened;
+  if (opened?.url) URL.revokeObjectURL(opened.url);
+  opened = { gift, index, photo: null };
   giftBox.dataset.wrap = gift.wrap;
+  giftBox.dataset.ribbon = gift.ribbon;
+  giftBox.dataset.paper = gift.paper;
   $("#gift-sender").textContent = t("From {name}", { name: gift.from });
-  $("#gift-text").textContent = gift.message;
-  $("#gift-text").hidden = !gift.message;
   $("#gift-picture").hidden = true;
+  $("#gift-picture").removeAttribute("src");
+  $("#box-status").textContent = "";
   $("#owner-share").hidden = !tree.owner;
   $("#show-everyone").checked = gift.shared;
-  $("#box-status").textContent = gift.photo ? t("Opening the photo…") : "";
-  giftBox.showModal();
+  const wrapped = tree.owner && !unwrapped.has(gift.id);
+  $("#wrapped").hidden = !wrapped;
+  $("#unwrap").classList.remove("is-open");
+  $("#unwrapped").hidden = wrapped;
+  $(".gift-end").hidden = true;
+  if (!giftBox.open) giftBox.showModal();
+  if (wrapped) $("#unwrap").focus(); else showInside();
+}
+async function showInside() {
+  const mine = opened;
+  const { gift, index } = mine;
+  $("#wrapped").hidden = true;
+  $("#unwrapped").hidden = false;
+  $("#gift-text").textContent = gift.message;
+  $("#gift-text").hidden = !gift.message;
+  const left = waitingGifts().length;
+  $(".gift-end").hidden = !left;
+  $("#gift-count").textContent = left === 1 ? t("1 more to open") : t("{n} more to open", { n: left });
   world?.celebrate(index);
   if (!gift.photo) return;
+  $("#box-status").textContent = t("Opening the photo…");
   try {
     const blob = await api("GET", `/gifts/${gift.id}/photo`, { key, blob: true });
     if (opened !== mine) return;
     mine.photo = blob;
-    $("#gift-picture").src = URL.createObjectURL(blob);
+    mine.url = URL.createObjectURL(blob);
+    $("#gift-picture").src = mine.url;
     $("#gift-picture").alt = t("Photo from {name}", { name: gift.from });
     $("#gift-picture").hidden = false;
     $("#box-status").textContent = "";
   } catch (error) { if (opened === mine) $("#box-status").textContent = t(problem(error)); }
 }
+$("#unwrap").addEventListener("click", () => {
+  const mine = opened;
+  if (!mine || $("#unwrap").classList.contains("is-open")) return;
+  $("#unwrap").classList.add("is-open");
+  unwrapped.add(mine.gift.id);
+  keep.write("unwrapped", [...unwrapped]);
+  chime();
+  setTimeout(() => { if (opened === mine) { showInside(); $("#save-card").focus(); } }, calm ? 0 : 750);
+});
+const openNext = () => { const [next] = waitingGifts(); if (next) openGift(tree.gifts.indexOf(next)); };
+$("#next-gift").addEventListener("click", openNext);
+$("#open-all").addEventListener("click", openNext);
 giftBox.addEventListener("close", () => {
-  const picture = $("#gift-picture");
-  if (picture.src) URL.revokeObjectURL(picture.src);
-  picture.removeAttribute("src");
+  if (opened?.url) URL.revokeObjectURL(opened.url);
+  $("#gift-picture").removeAttribute("src");
   opened = null;
-  renderShelf();
+  render();
 });
 $("#show-everyone").addEventListener("change", async (event) => {
   const { gift } = opened;
@@ -414,7 +520,7 @@ $("#show-everyone").addEventListener("change", async (event) => {
   try {
     await api("PATCH", `/gifts/${gift.id}`, { key, body: { shared } });
     gift.shared = shared;
-    $("#box-status").textContent = t(shared ? "Everyone with your tree link can now see this gift." : "Only you can see this gift now.");
+    if (opened?.gift === gift) $("#box-status").textContent = t(shared ? "Everyone with your tree link can now see this gift." : "Only you can see this gift now.");
   } catch (error) {
     event.target.checked = !shared;
     $("#box-status").textContent = t(problem(error));
@@ -450,8 +556,8 @@ async function makeCard({ gift, photo: blob }) {
   paper.width = 1080; paper.height = 1350;
   const ink = paper.getContext("2d");
   const family = 'Arial, "Anek Devanagari", sans-serif';
-  const color = { blue: "#2848df", red: "#b5301a", gold: "#ffcb44", green: "#1f6549", pink: "#f2a3bd" }[gift.wrap];
-  const text = ["gold", "pink"].includes(gift.wrap) ? "#191917" : "#fff";
+  const color = { blue: "#2848df", red: "#b5301a", gold: "#ffcb44", green: "#1f6549", pink: "#f2a3bd", white: "#e9e2cf", plum: "#6d3a7c" }[gift.wrap];
+  const text = ["gold", "pink", "white"].includes(gift.wrap) ? "#191917" : "#fff";
   ink.fillStyle = color;
   ink.fillRect(0, 0, 1080, 1350);
   ink.fillStyle = "#faf7ed";
@@ -495,27 +601,62 @@ async function makeCard({ gift, photo: blob }) {
   ink.fillText("rabinpande.com.np/fundraise", 540, 1285);
   return new Promise((done) => { paper.toBlob(done, "image/png"); });
 }
-$("#save-card").addEventListener("click", async (event) => {
-  const button = event.currentTarget;
-  if (button.disabled || !opened) return;
+// Phones open their share menu; computers download the picture
+async function givePicture(button, status, name, make, words) {
+  if (button.disabled) return;
   button.disabled = true;
   try {
-    const blob = await makeCard(opened);
-    const file = new File([blob], "my-gift.png", { type: "image/png" });
+    const blob = await make();
+    const file = new File([blob], name, { type: "image/png" });
     if (navigator.canShare?.({ files: [file] }) && window.matchMedia("(pointer: coarse)").matches) {
-      await navigator.share({ files: [file] });
+      await navigator.share({ files: [file], ...(words && { text: words }) });
     } else {
       const link = document.createElement("a");
       link.href = URL.createObjectURL(blob);
       link.download = file.name;
       link.click();
       setTimeout(() => URL.revokeObjectURL(link.href), 10_000);
-      $("#box-status").textContent = t("Picture saved. You can post it anywhere.");
+      status.textContent = t("Picture saved. You can post it anywhere.");
     }
   } catch (error) {
-    if (error.name !== "AbortError") $("#box-status").textContent = t("The picture could not be made. Please try again.");
+    if (error.name !== "AbortError") status.textContent = t("The picture could not be made. Please try again.");
   }
   button.disabled = false;
+}
+$("#save-card").addEventListener("click", (event) => { if (opened) givePicture(event.currentTarget, $("#box-status"), "my-gift.png", () => makeCard(opened)); });
+
+// A 1080 × 1920 picture of the tree with its link, for stories and statuses
+async function makeStory() {
+  const paper = document.createElement("canvas");
+  paper.width = 1080; paper.height = 1920;
+  const ink = paper.getContext("2d");
+  const family = 'Arial, "Anek Devanagari", sans-serif';
+  const night = view.dataset.night === "true";
+  const sky = { winter: ["#e4e9fb", "#ffffff"], midnight: ["#151720", "#3a4483"], gorkha: ["#bfe0f5", "#f7d9a8"], candy: ["#fbbdd3", "#fff8fb"] }[tree.look.scene];
+  const fade = ink.createLinearGradient(0, 0, 0, 1920);
+  (night ? { gorkha: ["#141a35", "#6a4058"], candy: ["#241230", "#7c3862"] }[tree.look.scene] || ["#151720", "#3a4483"] : sky).forEach((color, i) => fade.addColorStop(i, color));
+  ink.fillStyle = fade;
+  ink.fillRect(0, 0, 1080, 1920);
+  world?.paintInto(ink, 0, 470, 1080, 1030);
+  ink.textAlign = "center";
+  ink.textBaseline = "middle";
+  ink.fillStyle = night ? "#fff" : "#191917";
+  const title = t("{name}’s tree", { name: tree.name });
+  let size = 112;
+  do { size -= 4; ink.font = `700 ${size}px ${family}`; } while (ink.measureText(title).width > 940 && size > 30);
+  ink.fillText(title, 540, 260);
+  ink.font = `500 44px ${family}`;
+  wrapText(ink, t("Leave me a gift with a message or a photo inside."), 860).forEach((line, i) => ink.fillText(line, 540, 365 + i * 58));
+  ink.fillStyle = "#2848df";
+  ink.beginPath(); ink.roundRect(90, 1560, 900, 130, 65); ink.fill();
+  ink.fillStyle = "#fff";
+  ink.font = `700 38px ${family}`;
+  ink.fillText(friendLink().replace("https://", ""), 540, 1627, 840);
+  return new Promise((done) => { paper.toBlob(done, "image/png"); });
+}
+$("#share-story").addEventListener("click", (event) => {
+  navigator.clipboard?.writeText(friendLink()).catch(() => {});
+  givePicture(event.currentTarget, $("#share-status"), "my-tree.png", makeStory, friendLink());
 });
 
 /* ---------- Sharing the tree ---------- */
@@ -526,7 +667,8 @@ function openShare() {
   const words = tree.owner ? t("I made a tree! Leave me a gift, a message or a photo:") : t("Leave {name} a gift, a message or a photo:", { name: tree.name });
   $("#share-whatsapp").href = `https://wa.me/?text=${encodeURIComponent(`${words} ${friendLink()}`)}`;
   $("#share-more").hidden = !navigator.share;
-  $("#owner-link-box").hidden = !tree.owner;
+  $("#owner-box").hidden = !tree.owner;
+  showCode();
   shareBox.showModal();
 }
 $$("[data-share]").forEach((button) => button.addEventListener("click", openShare));
@@ -540,11 +682,45 @@ async function copy(button, text, field) {
   setTimeout(() => { label.textContent = before; delete label.dataset.idle; $("#share-status").textContent = ""; }, 2000);
 }
 $("#copy-link").addEventListener("click", (event) => copy(event.currentTarget, friendLink(), $("#share-link")));
-$("#copy-owner").addEventListener("click", (event) => {
-  $("#owner-link").value = `${friendLink()}#key=${key}`;
-  $("#owner-link").hidden = false;
-  copy(event.currentTarget, $("#owner-link").value, $("#owner-link"));
+const pretty = (code) => `${code.slice(0, 4)}-${code.slice(4)}`;
+function showCode() {
+  const code = tree.owner && myCode();
+  $("#secret-code").textContent = code ? pretty(code) : t("The code is only shown on the phone where the tree was made. You can make a new one here.");
+  $("#secret-code").classList.toggle("is-code", Boolean(code));
+  $("#copy-code").hidden = !code;
+}
+$("#copy-code").addEventListener("click", (event) => copy(event.currentTarget, pretty(myCode())));
+$("#new-code").addEventListener("click", async () => {
+  if (myCode() && !window.confirm(t("Make a new code? The old code will stop working."))) return;
+  try {
+    const { code } = await api("POST", `/trees/${treeId}/code`, { key });
+    remember(treeId, key, tree.name, code);
+    showCode();
+    $("#share-status").textContent = t("This is your new code. Keep it safe.");
+  } catch (error) { $("#share-status").textContent = t(problem(error)); }
 });
+
+// Getting back to a tree with its link and code
+const codeBox = $("#code-box");
+$$("[data-code]").forEach((button) => button.addEventListener("click", () => { $("#code-status").textContent = ""; $("#code-tree").value = treeId ? friendLink() : $("#code-tree").value; codeBox.showModal(); }));
+$("#code-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  whileBusy(event.currentTarget, $("#code-status"), async () => {
+    const typed = $("#code-tree").value.trim();
+    const id = typed.match(/[?&]t=(\w{10})(?!\w)/)?.[1] || typed.match(/^\w{10}$/)?.[0];
+    if (!id) throw Object.assign(new Error("No tree"), { say: "That doesn’t look like a tree link. It ends with ?t= and 10 letters." });
+    const code = $("#code-secret").value.replace(/[^A-Za-z0-9]/g, "").toUpperCase();
+    let found;
+    try { found = await api("POST", `/trees/${id}/open`, { body: { code } }); } catch (error) {
+      if (error.status === 403) error.say = "The link and the code don’t match. Check both and try again.";
+      throw error;
+    }
+    remember(id, found.key, "", code);
+    window.location.href = `./?t=${id}${storageBlocked ? `#key=${found.key}` : ""}`;
+    if (id === treeId) window.location.reload();
+  });
+});
+
 $("#share-more").addEventListener("click", async () => {
   try { await navigator.share({ title: t("{name}’s tree", { name: tree.name }), url: friendLink() }); } catch { /* cancelled */ }
 });
@@ -556,6 +732,47 @@ $("#delete-tree").addEventListener("click", async () => {
     saveTrees();
     window.location.href = "./";
   } catch (error) { $("#share-status").textContent = t(problem(error)); }
+});
+
+/* ---------- Music and questions ---------- */
+
+$("#open-help").addEventListener("click", () => $("#help-box").showModal());
+// A little music box playing "Jingle Bells" (1857, free to use), made by the browser itself
+const TUNE = [[76, 1], [76, 1], [76, 2], [76, 1], [76, 1], [76, 2], [76, 1], [79, 1], [72, 1.5], [74, 0.5], [76, 4], [77, 1], [77, 1], [77, 1.5], [77, 0.5], [77, 1], [76, 1], [76, 1], [76, 0.5], [76, 0.5], [76, 1], [74, 1], [74, 1], [76, 1], [74, 2], [79, 2], [76, 1], [76, 1], [76, 2], [76, 1], [76, 1], [76, 2], [76, 1], [79, 1], [72, 1.5], [74, 0.5], [76, 4], [77, 1], [77, 1], [77, 1.5], [77, 0.5], [77, 1], [76, 1], [76, 1], [76, 0.5], [76, 0.5], [79, 1], [79, 1], [77, 1], [74, 1], [72, 4]];
+const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let audio = null;
+let playing = false;
+let nextNote = 0;
+let note = 0;
+function ring(pitch, when, loud = 0.12) {
+  [[1, 1], [3, 0.25]].forEach(([times, part]) => {
+    const tone = audio.createOscillator();
+    const volume = audio.createGain();
+    tone.frequency.value = 440 * 2 ** ((pitch - 69) / 12) * times;
+    volume.gain.setValueAtTime(loud * part, when);
+    volume.gain.exponentialRampToValueAtTime(0.0001, when + 1.1 / times);
+    tone.connect(volume).connect(audio.destination);
+    tone.start(when);
+    tone.stop(when + 1.2);
+  });
+}
+function chime() { if (playing) [84, 88, 91, 96].forEach((pitch, i) => ring(pitch, audio.currentTime + i * 0.09)); }
+setInterval(() => {
+  if (!playing || document.hidden) return;
+  if (nextNote < audio.currentTime) nextNote = audio.currentTime + 0.1;
+  while (nextNote < audio.currentTime + 1.2) {
+    const [pitch, beats] = TUNE[note];
+    ring(pitch, nextNote, 0.06);
+    nextNote += beats * 0.34;
+    note = (note + 1) % TUNE.length;
+    if (!note) nextNote += 1.5;
+  }
+}, 400);
+$("#sound").addEventListener("click", () => {
+  audio ||= new AudioContext();
+  playing = !playing;
+  if (playing) audio.resume(); else audio.suspend();
+  $("#sound").setAttribute("aria-pressed", String(playing));
 });
 
 /* ---------- Helping the dogs ---------- */
@@ -582,18 +799,12 @@ helpForm.addEventListener("submit", (event) => {
     data.set("amount", money(amount.value));
     data.set("wallet", helpForm.querySelector('[name="wallet"]:checked').value);
     data.set("note", "The visitor says they sent this. Please check your wallet.");
-    let told = false;
-    // The email service can be slow: say so after 6 seconds and stop waiting after 40.
-    const waiting = new AbortController();
-    const slow = setTimeout(() => { $("#give-status").textContent = t("Still sending. This can take a little while…"); }, 6000);
-    const limit = setTimeout(() => waiting.abort(), 40_000);
-    try {
-      const response = await fetch(helpForm.action, { method: "POST", headers: { Accept: "application/json" }, body: data, signal: waiting.signal });
-      told = response.ok && String((await response.json()).success) === "true";
-    } catch { told = false; }
-    clearTimeout(slow);
-    clearTimeout(limit);
-    if (!told) throw Object.assign(new Error("Not sent"), { say: "Your message could not reach Rabin. Please try again, or write on WhatsApp." });
+    const words = [`${t("I sent support for the dogs:")} ${money(amount.value)}`, helpForm.elements.message.value.trim(), $("#giver").value.trim()].filter(Boolean).join("\n");
+    const result = await window.sendMail(helpForm.action, data, () => {
+      $("#give-status").textContent = t("The email service is slow right now. Keep this page open, or use WhatsApp.");
+      window.offerWhatsApp($("#give-status"), words);
+    });
+    if (result !== "sent") throw Object.assign(new Error("Not sent"), { words, say: result === "local" ? "Email only works on rabinpande.com.np. Please use WhatsApp. Your text is ready." : result === "inactive" ? "Email is not switched on yet, so your message did not arrive. Please use WhatsApp. Your text is ready." : "The email service did not answer, so your message may not have arrived. Please use WhatsApp. Your text is ready." });
     helpForm.reset();
     showAmount();
     helpBox.classList.add("is-done");

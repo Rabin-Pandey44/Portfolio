@@ -56,6 +56,16 @@ def stop_api(api):
         os.killpg(api.pid, signal.SIGKILL)
 
 
+def connect_real_site(url):
+    """Write this session's address into the tree page, so rabinpande.com.np can reach this computer."""
+    page = ROOT / "fundraise/index.html"
+    old = page.read_text(encoding="utf-8")
+    new = re.sub(r'(<meta name="tree-api" content=")[^"]*"', rf'\g<1>{url}"', old)
+    if new != old:
+        page.write_text(new, encoding="utf-8")
+        print("Trees on rabinpande.com.np need this new address. To connect them, commit and push fundraise/index.html.", flush=True)
+
+
 class SiteHandler(SimpleHTTPRequestHandler):
     api_port = None
 
@@ -84,14 +94,15 @@ class SiteHandler(SimpleHTTPRequestHandler):
         finally:
             link.close()
         self.send_response(answer.status)
-        for name in ("Content-Type", "X-Content-Type-Options", "Content-Security-Policy", "Referrer-Policy"):
+        for name in ("Content-Type", "Access-Control-Allow-Origin", "Access-Control-Allow-Methods",
+                     "Access-Control-Allow-Headers", "X-Content-Type-Options", "Content-Security-Policy", "Referrer-Policy"):
             if answer.headers[name]:
                 self.send_header(name, answer.headers[name])
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
         self.wfile.write(body)
 
-    do_POST = do_PATCH = do_DELETE = pass_on
+    do_POST = do_PATCH = do_DELETE = do_OPTIONS = pass_on
 
     def send_head(self):
         parts = [p for p in unquote(urlsplit(self.path).path).split("/") if p]
@@ -135,6 +146,7 @@ def main():
             if found and not url:
                 url = found.group()
                 print(f"Public: {url}", flush=True)
+                connect_real_site(url)
             elif "Registered tunnel connection" in line:
                 print("Connected. Press Ctrl+C to stop sharing.", flush=True)
             elif " ERR " in line:

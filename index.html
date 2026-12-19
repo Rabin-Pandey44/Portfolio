@@ -21,12 +21,12 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wdth,wght@75..125,400..800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="style.css?v=e0c542c7" />
+    <link rel="stylesheet" href="style.css?v=a9d743db" />
     <script>
       try { document.documentElement.dataset.theme = localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); } catch { /* storage blocked: stay light */ }
     </script>
-    <script src="i18n.js?v=7638d867" defer></script>
-    <script src="script.js?v=51888ec1" defer></script>
+    <script src="i18n.js?v=73ced6dc" defer></script>
+    <script src="script.js?v=334b324e" defer></script>
   </head>
 
   <body id="top">
@@ -292,11 +292,13 @@
     </main>
 
     <footer class="site-footer">
-      <svg class="night" viewBox="0 0 1440 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-        <g fill="#fff" fill-opacity=".75"><circle cx="70" cy="40" r="2"/><circle cx="210" cy="80" r="1.5"/><circle cx="340" cy="28" r="2"/><circle cx="480" cy="66" r="1.5"/><circle cx="640" cy="34" r="2.2"/><circle cx="800" cy="72" r="1.5"/><circle cx="930" cy="24" r="2"/><circle cx="1090" cy="60" r="1.5"/><circle cx="1330" cy="90" r="2"/><circle cx="1400" cy="30" r="1.5"/></g><circle cx="1210" cy="62" r="30" fill="#e2f1ec"/><circle cx="1223" cy="53" r="26" fill="var(--teal)"/>
-        <path fill="#1a5f58" fill-opacity=".7" d="m0 190 150-96 90 56 160-104 130 110 150-80 120 90 170-120 130 110 140-70 200 110v70H0z"/>
-        <path fill="#0f4743" d="M0 206c200-50 420-40 660-14s480-30 780-6v80H0z"/>
-        <g transform="translate(250 186) scale(0.8)"><path fill="#0d3b38" d="M-30-34h60V2h-60z"/><path fill="#072624" d="m-38-32 14-20h48l14 20z"/><path class="lamp " fill="#ffb59e" d="M-20-24h12v12h-12zM8-24h12v12H8z"/></g><g transform="translate(330 180) scale(1)"><path fill="#0d3b38" d="M-30-34h60V2h-60z"/><path fill="#072624" d="m-38-32 14-20h48l14 20z"/><path class="lamp b" fill="#ffb59e" d="M-20-24h12v12h-12zM8-24h12v12H8z"/></g><g transform="translate(408 184) scale(0.7)"><path fill="#0d3b38" d="M-30-34h60V2h-60z"/><path fill="#072624" d="m-38-32 14-20h48l14 20z"/><path class="lamp " fill="#ffb59e" d="M-20-24h12v12h-12zM8-24h12v12H8z"/></g><g transform="translate(860 202) scale(0.8)"><path fill="#0d3b38" d="M-30-34h60V2h-60z"/><path fill="#072624" d="m-38-32 14-20h48l14 20z"/><path class="lamp b" fill="#ffb59e" d="M-20-24h12v12h-12zM8-24h12v12H8z"/></g><g transform="translate(935 200) scale(1)"><path fill="#0d3b38" d="M-30-34h60V2h-60z"/><path fill="#072624" d="m-38-32 14-20h48l14 20z"/><path class="lamp " fill="#ffb59e" d="M-20-24h12v12h-12zM8-24h12v12H8z"/></g><g transform="translate(1260 186) scale(0.75)"><path fill="#0d3b38" d="M-30-34h60V2h-60z"/><path fill="#072624" d="m-38-32 14-20h48l14 20z"/><path class="lamp b" fill="#ffb59e" d="M-20-24h12v12h-12zM8-24h12v12H8z"/></g>
+      <svg class="heavens" viewBox="0 0 1440 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <g class="stars" fill="#fff" fill-opacity=".75"><circle cx="70" cy="40" r="2"/><circle cx="210" cy="80" r="1.5"/><circle cx="340" cy="28" r="2"/><circle cx="480" cy="66" r="1.5"/><circle cx="640" cy="34" r="2.2"/><circle cx="800" cy="72" r="1.5"/><circle cx="930" cy="24" r="2"/><circle cx="1090" cy="60" r="1.5"/><circle cx="1330" cy="90" r="2"/><circle cx="1400" cy="30" r="1.5"/></g><g class="moon"><circle cx="815" cy="62" r="30" fill="#e2f1ec"/><circle cx="828" cy="53" r="26" fill="var(--teal)"/></g>
+        <g class="sun" fill="#ffcb44"><circle r="46" fill-opacity=".35"/><circle r="30"/></g>
+        <g class="clouds" fill="#fff" fill-opacity=".9"><path d="M520 66a16 16 0 0 1 4-31 26 26 0 0 1 49-7 20 20 0 0 1 30 14 12 12 0 0 1-1 24z"/><path d="M150 50a13 13 0 0 1 3-25 21 21 0 0 1 40-6 16 16 0 0 1 24 12 10 10 0 0 1-1 19z"/><path d="M1180 58a14 14 0 0 1 3-27 23 23 0 0 1 43-6 18 18 0 0 1 27 12 11 11 0 0 1-1 21z"/></g>
+        <path class="far" d="m0 190 150-96 90 56 160-104 130 110 150-80 120 90 170-120 130 110 140-70 200 110v70H0z"/>
+        <path class="near" d="M0 206c200-50 420-40 660-14s480-30 780-6v80H0z"/>
+        <g transform="translate(250 186) scale(0.8)"><path class="wall" d="M-30-34h60V2h-60z"/><path class="roof" d="m-38-32 14-20h48l14 20z"/><path class="lamp" d="M-20-24h12v12h-12zM8-24h12v12H8z"/></g><g transform="translate(330 180) scale(1)"><path class="wall" d="M-30-34h60V2h-60z"/><path class="roof" d="m-38-32 14-20h48l14 20z"/><path class="lamp b" d="M-20-24h12v12h-12zM8-24h12v12H8z"/></g><g transform="translate(408 184) scale(0.7)"><path class="wall" d="M-30-34h60V2h-60z"/><path class="roof" d="m-38-32 14-20h48l14 20z"/><path class="lamp" d="M-20-24h12v12h-12zM8-24h12v12H8z"/></g><g transform="translate(860 202) scale(0.8)"><path class="wall" d="M-30-34h60V2h-60z"/><path class="roof" d="m-38-32 14-20h48l14 20z"/><path class="lamp b" d="M-20-24h12v12h-12zM8-24h12v12H8z"/></g><g transform="translate(935 200) scale(1)"><path class="wall" d="M-30-34h60V2h-60z"/><path class="roof" d="m-38-32 14-20h48l14 20z"/><path class="lamp" d="M-20-24h12v12h-12zM8-24h12v12H8z"/></g><g transform="translate(1260 186) scale(0.75)"><path class="wall" d="M-30-34h60V2h-60z"/><path class="roof" d="m-38-32 14-20h48l14 20z"/><path class="lamp b" d="M-20-24h12v12h-12zM8-24h12v12H8z"/></g>
         <path fill="var(--teal-deep)" d="M0 238c240-10 480-12 720-8s480 2 720-4v40H0z"/>
         <g class="walker"><g transform="translate(0 232)"><path d="M-2-46 22-22" stroke="#e2f1ec" stroke-width="1.500" fill="none"/><circle cx="-14" cy="-66" r="8" fill="#ffd9cc"/><path d="M-23-67c0-14 18-14 18-2-6-4-12-4-18 2z" fill="#072624"/><path d="M-24-34v-14a10 10 0 0 1 20 0v14z" fill="#ff8b6a"/><path class="leg" d="M-18-36-20 0" stroke="#9bd5ea" stroke-width="7" stroke-linecap="round"/><path class="leg b" d="M-10-36-8 0" stroke="#9bd5ea" stroke-width="7" stroke-linecap="round"/>
           <path d="M26-18C18-24 18-32 22-36" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/><rect x="22" y="-24" width="34" height="14" rx="7" fill="#fff"/><path d="M48-20c0-14 8-18 16-16l8 5c2 4-2 7-8 7l-6 6z" fill="#fff"/><path d="M54-34c-6 2-6 10-2 12 5 0 6-8 2-12z" fill="#7a4632"/><path class="leg" d="M28-14 27 0M50-14 49 0" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path class="leg b" d="M33-14 34 0M45-14 46 0" stroke="#d9c6bb" stroke-width="4" stroke-linecap="round"/></g></g>

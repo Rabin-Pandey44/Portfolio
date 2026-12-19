@@ -233,7 +233,18 @@ form .small { margin: 12px 0 0; color: #cfe4de; }
 
 /* Footer */
 .site-footer { overflow: hidden; background: var(--teal); color: #fff; }
-.night { width: 100%; height: clamp(190px, 20vw, 300px); max-width: none; margin-bottom: -1px; }
+.heavens { background: var(--heaven); width: 100%; height: clamp(190px, 20vw, 300px); max-width: none; margin-bottom: -1px; }
+/* The scene follows the time in Gorkha: script.js sets data-time. Without it, it is night. */
+.site-footer { --heaven: var(--teal); --far: #1a5f58b3; --near: #0f4743; --wall: #0d3b38; --roof: #072624; --lamp: #ffb59e; }
+.site-footer[data-time="dawn"] { --heaven: linear-gradient(#6f86d6, #ffd0a8 75%); --far: #8a7ba6; --near: #437a5c; --wall: #ecd3bf; --roof: #94402f; --lamp: #ffe19a; }
+.site-footer[data-time="day"] { --heaven: linear-gradient(#6dbdf0, #c9eafb 85%); --far: #7ba5bd; --near: #5fa463; --wall: #f6efe6; --roof: #c73a22; --lamp: #5d93b5; }
+.site-footer[data-time="dusk"] { --heaven: linear-gradient(#3d3d96, #f58f5f 80%); --far: #64508a; --near: #2b5b4d; --wall: #a67767; --roof: #4d2528; --lamp: #ffd27a; }
+.far { fill: var(--far); } .near { fill: var(--near); } .wall { fill: var(--wall); } .roof { fill: var(--roof); } .lamp { fill: var(--lamp); }
+.sun, .clouds, [data-time="dawn"] :is(.stars, .moon), [data-time="day"] :is(.stars, .moon), [data-time="dusk"] .moon { display: none; }
+[data-time="dawn"] .sun, [data-time="day"] :is(.sun, .clouds), [data-time="dusk"] .sun { display: inline; }
+.sun { transform: translate(815px, 60px); }
+[data-time="dawn"] .sun { transform: translate(530px, 132px); }
+[data-time="dusk"] .sun { transform: translate(800px, 140px); fill: #ffb03a; }
 .footer-body { background: var(--teal-deep); padding-block: 36px 28px; }
 .footer-grid { display: grid; grid-template-columns: 1.5fr 0.7fr 1fr; gap: 40px clamp(28px, 6vw, 88px); }
 .footer-lead p { max-width: 16em; margin-bottom: 26px; font-size: clamp(1.8rem, 3.2vw, 2.7rem); font-weight: 750; font-stretch: 82%; line-height: 1.12; text-wrap: balance; }
@@ -304,6 +315,8 @@ form .small { margin: 12px 0 0; color: #cfe4de; }
   .kibble.b { animation-delay: -0.6s; }
   .kibble.c { animation-delay: -1.2s; }
   .lamp { animation: lamp 6s infinite; }
+  [data-time="day"] .lamp { animation: none; }
+  .clouds { animation: drift 24s ease-in-out infinite alternate; }
   .lamp.b { animation-delay: -2s; }
   .puff { animation: puff 4.5s ease-out infinite; transform-origin: center; }
   .puff.b { animation-delay: -1.5s; }
@@ -328,6 +341,7 @@ form .small { margin: 12px 0 0; color: #cfe4de; }
 @keyframes ripple { from { opacity: 1; transform: scale(0.1); } to { opacity: 0; transform: scale(1); } }
 @keyframes wag { from { transform: rotate(-12deg); } to { transform: rotate(20deg); } }
 @keyframes drop { 0% { opacity: 0; transform: translateY(-70px); } 20% { opacity: 1; } 85% { opacity: 1; } 100% { opacity: 0; transform: none; } }
+@keyframes drift { to { transform: translateX(46px); } }
 @keyframes lamp { 0%, 20% { opacity: 0.15; } 35%, 90% { opacity: 1; } 100% { opacity: 0.15; } }
 @keyframes puff { from { opacity: 0; transform: translateY(26px) scale(0.4); } 30% { opacity: 1; } to { opacity: 0; transform: translate(16px, -26px) scale(1.2); } }
 @keyframes sound { 0%, 100% { opacity: 0.15; } 40% { opacity: 1; } }
