@@ -230,6 +230,8 @@ window.NEPALI = {
   "Copy number": "नम्बर कपी गर्नुहोस्",
   "with eSewa": "इसेवाबाट",
   "with Khalti": "खल्तीबाट",
+  "Still sending. This can take a little while…": "अझै पठाउँदै छ। केही बेर लाग्न सक्छ…",
+  "The email service is not answering, so your message may not have arrived. Your text is still here. Please try again later, or use WhatsApp or email.": "इमेल सेवाले जवाफ दिएन, त्यसैले तपाईंको सन्देश नपुगेको हुन सक्छ। तपाईंले लेखेको कुरा यहीँ छ। पछि फेरि प्रयास गर्नुहोस्, वा ह्वाट्सएप वा इमेल प्रयोग गर्नुहोस्।",
   ", Gorkha, Nepal": ", गोरखा, नेपाल",
   "Back to top": "माथि जानुहोस्",
   "Back to home": "गृहपृष्ठमा फर्कनुहोस्",

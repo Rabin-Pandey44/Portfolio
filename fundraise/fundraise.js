@@ -583,10 +583,16 @@ helpForm.addEventListener("submit", (event) => {
     data.set("wallet", helpForm.querySelector('[name="wallet"]:checked').value);
     data.set("note", "The visitor says they sent this. Please check your wallet.");
     let told = false;
+    // The email service can be slow: say so after 6 seconds and stop waiting after 40.
+    const waiting = new AbortController();
+    const slow = setTimeout(() => { $("#give-status").textContent = t("Still sending. This can take a little while…"); }, 6000);
+    const limit = setTimeout(() => waiting.abort(), 40_000);
     try {
-      const response = await fetch(helpForm.action, { method: "POST", headers: { Accept: "application/json" }, body: data });
+      const response = await fetch(helpForm.action, { method: "POST", headers: { Accept: "application/json" }, body: data, signal: waiting.signal });
       told = response.ok && String((await response.json()).success) === "true";
     } catch { told = false; }
+    clearTimeout(slow);
+    clearTimeout(limit);
     if (!told) throw Object.assign(new Error("Not sent"), { say: "Your message could not reach Rabin. Please try again, or write on WhatsApp." });
     helpForm.reset();
     showAmount();

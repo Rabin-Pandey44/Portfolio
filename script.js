@@ -182,6 +182,10 @@ if (contactForm && formFeedback) {
     submitButton.disabled = true;
     submitLabel.textContent = translate("Sending…");
     formFeedback.textContent = "";
+    // The email service can be slow: say so after 6 seconds and stop waiting after 40.
+    const waiting = new AbortController();
+    const slow = setTimeout(() => showFeedback("Still sending. This can take a little while…"), 6000);
+    const limit = setTimeout(() => waiting.abort(), 40000);
 
     let sent = false;
     try {
@@ -189,16 +193,21 @@ if (contactForm && formFeedback) {
         method: "POST",
         headers: { Accept: "application/json" },
         body: new FormData(contactForm),
+        signal: waiting.signal,
       });
       const result = await response.json();
       sent = response.ok && String(result.success) === "true";
     } catch {
       sent = false;
     }
+    clearTimeout(slow);
+    clearTimeout(limit);
 
     if (sent) contactForm.reset();
     showFeedback(sent
       ? "Thank you! Your message has been sent."
+      : waiting.signal.aborted
+      ? "The email service is not answering, so your message may not have arrived. Your text is still here. Please try again later, or use WhatsApp or email."
       : "Sorry, your message could not be sent. Please try again, or use WhatsApp or email.");
     submitLabel.textContent = idleLabel;
     submitButton.disabled = false;
