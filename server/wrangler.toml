@@ -5,6 +5,5 @@ compatibility_date = "2025-10-01"
 [[d1_databases]]
 binding = "DB"
 database_name = "trees"
-# Replace with the id printed by: npx wrangler d1 create trees
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "5f3114b2-300f-4446-81a5-7e99ecfeff87"
 migrations_dir = "migrations"
