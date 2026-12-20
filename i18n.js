@@ -299,6 +299,7 @@ window.NEPALI = {
   "Email is not switched on yet, so your message did not arrive. Please use WhatsApp. Your text is ready.": "इमेल अझै चालु भएको छैन, त्यसैले तपाईंको सन्देश पुगेन। ह्वाट्सएप प्रयोग गर्नुहोस्। तपाईंको सन्देश तयार छ।",
   "The email service did not answer, so your message may not have arrived. Please use WhatsApp. Your text is ready.": "इमेल सेवाले जवाफ दिएन, त्यसैले सन्देश नपुगेको हुन सक्छ। ह्वाट्सएप प्रयोग गर्नुहोस्। तपाईंको सन्देश तयार छ।",
   "Email only works on rabinpande.com.np. Please use WhatsApp. Your text is ready.": "इमेल rabinpande.com.np मा मात्र चल्छ। ह्वाट्सएप प्रयोग गर्नुहोस्। तपाईंको सन्देश तयार छ।",
+  "Your support helps me feed street dogs and look after hurt ones.": "तपाईंको सहयोगले सडकका कुकुरलाई खाना खुवाउन र घाइतेको हेरचाह गर्न मद्दत गर्छ।",
   ", Gorkha, Nepal": ", गोरखा, नेपाल",
   "Back to top": "माथि जानुहोस्",
   "Back to home": "गृहपृष्ठमा फर्कनुहोस्",

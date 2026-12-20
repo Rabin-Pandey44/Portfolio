@@ -189,6 +189,10 @@ section.about { padding-top: 150px; }
 .support .split { align-items: center; }
 .support h2, .contact h2 { margin-bottom: 20px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.dog-photos { display: grid; grid-template-columns: 2fr 1fr; gap: 10px; max-width: 480px; margin: 0 0 24px; }
+.dog-photos img { width: 100%; height: 100%; object-fit: cover; border-radius: 16px; }
+.dog-photos img:first-child { grid-row: span 2; }
+.dog-photos figcaption { grid-column: 1 / -1; font-size: 0.95rem; }
 .pay { padding: clamp(22px, 3vw, 36px); border-radius: 24px; background: var(--card); }
 .pay fieldset { display: grid; gap: 10px; margin: 0 0 24px; padding: 0; border: 0; }
 .pay legend { margin-bottom: 8px; padding: 0; font-weight: 650; }

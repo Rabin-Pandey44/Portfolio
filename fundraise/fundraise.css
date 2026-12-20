@@ -87,7 +87,7 @@ section.stage { display: grid; padding: 0; background: var(--page); }
 .how p { margin: 0; }
 section.dogs { padding-block: clamp(36px, 5vw, 60px); border-top: 1px solid var(--line); background: var(--panel); }
 .dogs .wrap { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 20px clamp(20px, 3vw, 40px); }
-.dogs .tile { background: var(--coral); color: #191917; }
+.dogs img { width: clamp(120px, 20vw, 240px); height: auto; border-radius: 24px; }
 .dogs h2 { margin-bottom: 8px; font-size: clamp(1.6rem, 2.6vw, 2.1rem); }
 .dogs p { margin: 0; }
 
